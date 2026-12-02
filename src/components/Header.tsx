@@ -12,6 +12,7 @@ const nav = [
   { href: "/#certifications", label: "Certifications" },
   { href: "/#publications", label: "Writing" },
   { href: "/blog", label: "Blog" },
+  { href: "/full-stack-developer-faisalabad", label: "Hire me" },
   { href: "/#contact", label: "Contact" },
 ];
 

@@ -7,12 +7,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { certifications, education, profile } from "@/data/profile";
 import "./globals.css";
 
-const title = `${profile.name} | ${profile.title}`;
+const title = `${profile.name} | Full-Stack Software Engineer, Faisalabad`;
 const description =
-  "Hire Usman Hafeez, System Architect and Full-Stack Tech Lead: 9+ years in Next.js, Node.js, Python, AWS, Kubernetes and AI agents. Remote and freelance.";
+  "Usman Hafeez, full-stack software engineer and developer in Faisalabad, Pakistan: 9+ years in Next.js, Node.js, Python, AWS and AI agents. Remote or local.";
 
 const longDescription =
-  "Usman Hafeez is a System Architect and Full-Stack Tech Lead with 9+ years of experience building multi-tenant SaaS platforms, cloud infrastructure on AWS EKS and Kubernetes, and AI agents and RAG pipelines with Node.js, NestJS, Next.js, React, Python, LangChain and LangGraph.";
+  "Usman Hafeez is a full-stack software engineer, System Architect and Full-Stack Tech Lead in Faisalabad, Pakistan, with 9+ years of experience building multi-tenant SaaS platforms, cloud infrastructure on AWS EKS and Kubernetes, and AI agents and RAG pipelines with Node.js, NestJS, Next.js, React, Python, LangChain and LangGraph.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -32,6 +32,10 @@ export const metadata: Metadata = {
     "Full-Stack Developer",
     "Senior Full-Stack Engineer",
     "Full-Stack Developer Pakistan",
+    "Full-Stack Developer in Faisalabad",
+    "Full-Stack Software Engineer",
+    "Full-Stack Software Engineer Pakistan",
+    "Software Engineer Faisalabad",
     "Remote Full-Stack Developer",
     "Hire Full-Stack Developer",
     "Freelance Full-Stack Developer",
@@ -117,6 +121,14 @@ const jsonLd = {
       familyName: "Hafeez",
       url: profile.siteUrl,
       jobTitle: profile.title,
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "Full-Stack Software Engineer",
+        alternateName: ["Full-Stack Developer", "Full-Stack Web Developer"],
+        occupationLocation: { "@type": "City", name: "Faisalabad, Pakistan" },
+        skills:
+          "Next.js, React, Node.js, NestJS, Python, FastAPI, MongoDB, MySQL, PostgreSQL, Redis, AWS, Kubernetes, Docker, AI agents",
+      },
       email: profile.email,
       worksFor: {
         "@type": "Organization",

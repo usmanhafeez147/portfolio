@@ -38,7 +38,14 @@ export default function Home() {
               <p className="mt-5 text-xl font-medium sm:text-2xl">
                 {profile.title}
               </p>
-              <p className="mt-1 text-muted">{profile.location}</p>
+              <p className="mt-1 text-muted">
+                <Link
+                  href="/full-stack-developer-faisalabad"
+                  className="underline-offset-4 hover:text-accent hover:underline"
+                >
+                  Full-stack software engineer in {profile.location}
+                </Link>
+              </p>
             </div>
             <Image
               src="/usman-hafeez.jpg"
@@ -313,7 +320,15 @@ export default function Home() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted sm:px-6">
-          {profile.name}. Built with Next.js and deployed on Vercel.
+          {profile.name}, full-stack software engineer in Faisalabad,
+          Pakistan.{" "}
+          <Link
+            href="/full-stack-developer-faisalabad"
+            className="hover:text-accent"
+          >
+            Hire a full-stack developer
+          </Link>
+          .
         </div>
       </footer>
     </>
