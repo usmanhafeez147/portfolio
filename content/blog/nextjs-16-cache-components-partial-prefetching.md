@@ -169,6 +169,6 @@ export const ensureStatic = "navigation";
 
 ## When to adopt
 
-For a new app, there is little reason to wait: new apps from `create-next-app` now start with Cache Components on, and Next.js 17 will make it the default. For an existing app, the work is mostly finding the places that relied on implicit caching, marking them with `"use cache"`, wrapping request-time parts in `Suspense`, and updating every `revalidateTag` call to the new signature.
+For a new app, there is little reason to wait: new apps from `create-next-app` now start with Cache Components on, and Next.js 17 will make it the default. For an existing app, the work is mostly finding the places that relied on implicit caching, marking them with `"use cache"`, wrapping request-time parts in `Suspense`, and updating every `revalidateTag` call to the new signature. For a larger example of caching and invalidation across many sites, see [how we serve 100+ client websites from one multi-tenant SaaS on AWS EKS](/blog/multi-tenant-saas-aws-eks).
 
 The result is a model where you can look at a component and know whether it is cached, for how long, and what clears it. After years of guessing, that alone makes the migration worth it.

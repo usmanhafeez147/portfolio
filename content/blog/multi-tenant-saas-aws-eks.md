@@ -60,7 +60,7 @@ So every lookup goes through Redis first. The key is the hostname, and the value
 
 The detail most people forget is caching the misses. Bots scan every public IP address all day, sending made-up hostnames. Without care, each one of those becomes a database query that finds nothing. We store "no site for this hostname" in Redis too, for a shorter time, so junk traffic stops at the cache.
 
-The other half is invalidation. When a customer clicks Publish, the builder saves the new version and then immediately deletes the cache entries for every hostname that site owns, both its subdomain and any custom domains. The next visitor gets fresh content. We do not wait for the five-minute expiry, because "I published and nothing changed" would quickly become our most common support ticket.
+The other half is invalidation. When a customer clicks Publish, the builder saves the new version and then immediately deletes the cache entries for every hostname that site owns, both its subdomain and any custom domains. The next visitor gets fresh content. We do not wait for the five-minute expiry, because "I published and nothing changed" would quickly become our most common support ticket. If you are on a newer Next.js version, [Cache Components and `updateTag`](/blog/nextjs-16-cache-components-partial-prefetching) make this publish-then-refresh pattern much simpler to express.
 
 ## Isolating tenants that share a process
 

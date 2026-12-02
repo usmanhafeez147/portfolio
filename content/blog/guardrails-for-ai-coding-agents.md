@@ -82,7 +82,7 @@ Some open-source projects have started setting policies on AI-assisted contribut
 
 ## Log what agents do
 
-Keep a record of each agent run: the task, the workspace, the branch, the commands it ran and the files it changed. Most agent tools can write a transcript or export telemetry. Store it with the pull request or in your observability system.
+Keep a record of each agent run: the task, the workspace, the branch, the commands it ran and the files it changed. Most agent tools can write a transcript or export telemetry. Store it with the pull request or in your observability system. If you want those logs as structured traces, I cover the setup in [tracing AI agents with OpenTelemetry](/blog/tracing-ai-agents-opentelemetry-genai).
 
 When something goes wrong, the log tells you whether it was a bad instruction, a bad tool result or an injected prompt. Over time it also shows which kinds of tasks your agents handle well and which ones keep needing rework, which is the best guide to what you should hand them next.
 

@@ -1,6 +1,6 @@
 # Letting an AI Assistant Query Live Fleet Data Safely with an MCP Server
 
-I build a multi-tenant platform for passenger transport operators: school buses, charter coaches and shuttle fleets. Operators manage vehicles, drivers, routes and trips, drivers run their shifts from a mobile app, and parents follow the bus live from a QR code.
+I build a multi-tenant platform for passenger transport operators: school buses, charter coaches and shuttle fleets. Operators manage vehicles, drivers, routes and trips, drivers run their shifts from a mobile app, and parents follow the bus live from a QR code. (I wrote separately about [how the live GPS tracking works with Socket.IO and Redis](/blog/live-gps-tracking-socket-io-redis).)
 
 A few months in, the most common request from operators was not a new screen. It was a question. "Which buses are running late right now?" "Which driver has the most trips this week?" "Is route 12 still on the old schedule?" The answers were all in our system, but getting them meant clicking through three or four pages.
 

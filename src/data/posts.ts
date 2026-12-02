@@ -5,6 +5,8 @@ export type Post = {
   description: string;
   published: string;
   keywords: string[];
+  /** Slugs of related posts, shown under the article. */
+  related: string[];
 };
 
 export const posts: Post[] = [
@@ -16,6 +18,7 @@ export const posts: Post[] = [
     description:
       "Practical guardrails for AI coding agents: one worktree per agent, sandboxes, scoped tokens, prompt injection defenses and CI-based verification.",
     published: "2026-11-27",
+    related: ["tracing-ai-agents-opentelemetry-genai", "mcp-server-ai-assistant-fleet-data"],
     keywords: [
       "AI coding agents",
       "agent guardrails",
@@ -35,6 +38,7 @@ export const posts: Post[] = [
     description:
       "Where OpenTelemetry's GenAI conventions stand in 2026, the agent and tool spans that matter, opt-in content capture and how to instrument an agent.",
     published: "2026-11-27",
+    related: ["guardrails-for-ai-coding-agents", "mcp-server-ai-assistant-fleet-data"],
     keywords: [
       "OpenTelemetry",
       "GenAI semantic conventions",
@@ -53,6 +57,7 @@ export const posts: Post[] = [
     description:
       "How Next.js 16.4 Cache Components work: use cache, cacheLife, revalidateTag vs updateTag, Partial Prefetching, navigation() and ensureStatic.",
     published: "2026-11-27",
+    related: ["multi-tenant-saas-aws-eks", "live-gps-tracking-socket-io-redis"],
     keywords: [
       "Next.js 16",
       "Cache Components",
@@ -72,6 +77,7 @@ export const posts: Post[] = [
     description:
       "How a 29-tool MCP server lets an AI assistant query a live multi-tenant fleet platform safely, with tenant isolation, role checks and read-only tools.",
     published: "2026-11-23",
+    related: ["tracing-ai-agents-opentelemetry-genai", "live-gps-tracking-socket-io-redis"],
     keywords: [
       "MCP server",
       "Model Context Protocol",
@@ -92,6 +98,7 @@ export const posts: Post[] = [
     description:
       "How one Node.js API streams live bus positions to six apps with Socket.IO and Redis, keeps tenants isolated and handles offline drivers.",
     published: "2026-11-23",
+    related: ["reliable-iot-messaging-nestjs-mqtt", "mcp-server-ai-assistant-fleet-data"],
     keywords: [
       "live GPS tracking",
       "Socket.IO",
@@ -111,6 +118,7 @@ export const posts: Post[] = [
     description:
       "Patterns for reliable device backends: MQTT topic design, device provisioning, QoS choices, idempotent processing and MongoDB transactions in NestJS.",
     published: "2026-11-23",
+    related: ["live-gps-tracking-socket-io-redis", "multi-tenant-saas-aws-eks"],
     keywords: [
       "MQTT",
       "NestJS",
@@ -130,6 +138,7 @@ export const posts: Post[] = [
     description:
       "How one Next.js renderer on AWS EKS serves 100+ customer websites: hostname routing, automatic HTTPS, Redis caching and safe deploys.",
     published: "2026-11-23",
+    related: ["nextjs-16-cache-components-partial-prefetching", "reliable-iot-messaging-nestjs-mqtt"],
     keywords: [
       "multi-tenant SaaS",
       "AWS EKS",

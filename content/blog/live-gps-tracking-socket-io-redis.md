@@ -56,7 +56,7 @@ Live tracking is constant traffic, so small inefficiencies add up. A few habits 
 
 I would keep the single API serving every client, server-side room authorization, Redis for both the latest positions and cross-instance broadcasting, and the habit of filtering bad GPS points before anyone sees them.
 
-What I would do earlier is treat offline drivers and stale positions as a core feature from the first version. We added that after the first weeks in the field, and it changed how much operators trusted the map.
+What I would do earlier is treat offline drivers and stale positions as a core feature from the first version. We added that after the first weeks in the field, and it changed how much operators trusted the map. The same lesson applies to hardware trackers, which I cover in [building reliable IoT messaging with NestJS and MQTT](/blog/reliable-iot-messaging-nestjs-mqtt).
 
 Live tracking looks like a map with a moving dot. Most of the real work is making sure the right people see the right dot, that the dot is believable, and that it keeps working when the network does not.
 
