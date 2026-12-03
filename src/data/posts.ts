@@ -11,6 +11,63 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "langgraph-agents-in-production",
+    title: "Running LangGraph Agents in Production",
+    seoTitle: "Running LangGraph Agents in Production | Usman Hafeez",
+    description:
+      "Production patterns for LangGraph agents: Postgres checkpointers, durability modes, idempotent side effects, retries, interrupts, tracing and evals.",
+    published: "2026-12-03",
+    related: ["tracing-ai-agents-opentelemetry-genai", "guardrails-for-ai-coding-agents"],
+    keywords: [
+      "LangGraph",
+      "LangGraph production",
+      "AI agents",
+      "durable execution",
+      "checkpointer",
+      "human in the loop",
+      "LangSmith",
+      "agent reliability",
+    ],
+  },
+  {
+    slug: "nextjs-cpanel-shared-hosting-swc-build-fails",
+    title: "Deploying Next.js on cPanel Shared Hosting When the SWC Build Fails",
+    seoTitle: "Next.js on cPanel When the SWC Build Fails | Usman Hafeez",
+    description:
+      "Fix the GLIBC SWC error on cPanel shared hosting: the WASM fallback, building with --webpack inside CloudLinux limits, Passenger and safe rebuilds.",
+    published: "2026-12-03",
+    related: ["nextjs-16-cache-components-partial-prefetching", "multi-tenant-saas-aws-eks"],
+    keywords: [
+      "Next.js cPanel",
+      "Failed to load SWC binary",
+      "GLIBC not found",
+      "Next.js shared hosting",
+      "Phusion Passenger",
+      "CloudLinux",
+      "Next.js 16",
+      "standalone output",
+    ],
+  },
+  {
+    slug: "load-testing-20000-concurrent-users",
+    title: "Load Testing to 20,000 Concurrent Users: What Actually Matters",
+    seoTitle: "Load Testing to 20,000 Concurrent Users | Usman Hafeez",
+    description:
+      "How to load test at 20,000 concurrent users with k6: Little's Law, open vs closed models, coordinated omission, percentiles and common bottlenecks.",
+    published: "2026-12-03",
+    related: ["multi-tenant-saas-aws-eks", "live-gps-tracking-socket-io-redis"],
+    keywords: [
+      "load testing",
+      "k6",
+      "concurrent users",
+      "Little's Law",
+      "coordinated omission",
+      "p95 latency",
+      "performance testing",
+      "capacity planning",
+    ],
+  },
+  {
     slug: "guardrails-for-ai-coding-agents",
     title:
       "Guardrails for AI Coding Agents: Running Several Agents Safely on One Repo",
