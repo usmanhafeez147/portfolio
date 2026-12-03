@@ -172,8 +172,9 @@ export const projects = [
   {
     name: "Seamline",
     blurb:
-      "A made-to-measure tailoring platform with customer and shop portals and branded storefronts.",
+      "A made-to-measure tailoring platform with customer and shop portals and branded storefronts, live as the Seamline storefront by Websters Tech.",
     tags: ["SaaS", "Multi-tenant", "Next.js"],
+    url: "https://seamline.thewebsters.tech",
   },
   {
     name: "OpenLDAP Key Directory for GnuPG",

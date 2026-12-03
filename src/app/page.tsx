@@ -167,7 +167,15 @@ export default function Home() {
                 key={p.name}
                 className="flex flex-col card rounded-2xl border border-line bg-card p-6"
               >
-                <h3 className="text-lg font-semibold">{p.name}</h3>
+                <h3 className="text-lg font-semibold">
+                  {"url" in p && p.url ? (
+                    <a href={p.url} className="hover:text-accent">
+                      {p.name} ↗
+                    </a>
+                  ) : (
+                    p.name
+                  )}
+                </h3>
                 <p className="mt-3 flex-1 leading-7 text-muted">{p.blurb}</p>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {p.tags.map((t) => (
@@ -328,6 +336,17 @@ export default function Home() {
           >
             Hire a full-stack developer
           </Link>
+          . I also run{" "}
+          <a href="https://thewebsters.tech" className="hover:text-accent">
+            Websters Tech
+          </a>{" "}
+          and{" "}
+          <a
+            href="https://seamline.thewebsters.tech"
+            className="hover:text-accent"
+          >
+            Seamline
+          </a>
           .
         </div>
       </footer>

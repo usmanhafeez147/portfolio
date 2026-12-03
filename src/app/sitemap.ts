@@ -3,7 +3,7 @@ import { posts } from "@/data/posts";
 import { profile } from "@/data/profile";
 
 // Update this when the homepage content changes, so lastmod stays truthful.
-const SITE_UPDATED = "2026-12-02";
+const SITE_UPDATED = "2026-12-03";
 
 const latestPost = posts
   .map((post) => post.published)

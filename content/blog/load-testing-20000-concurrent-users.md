@@ -14,7 +14,7 @@ A concurrent user spends most of their time not sending requests. They read, scr
 
 ### Little's Law turns users into requests
 
-The bridge between users and requests is Little's Law. For an interactive system with think time, it is usually written as the [interactive response time law](https://techbeacon.com/app-dev-testing/are-you-using-queuing-theory-accelerate-performance-test-analysis?amp):
+The bridge between users and requests is Little's Law. For an interactive system with think time, it is usually written as the interactive response time law:
 
 ```text
 N = X × (R + Z)
@@ -30,9 +30,9 @@ The same arithmetic works backwards as a sanity check. If someone claims 20,000 
 
 The second decision is how the load generator schedules work, and it matters more than most people realise.
 
-In a **closed model**, a fixed number of virtual users loops: send a request, wait for the response, think, repeat. As k6's documentation explains, when the system under test slows down, a closed test [waits, so iteration durations grow and the arrival rate of new iterations tapers off](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/). Your test quietly reduces the load at exactly the moment the system is struggling.
+In a **closed model**, a fixed number of virtual users loops: send a request, wait for the response, think, repeat. As k6's documentation explains, when the system under test slows down, a closed test waits, so iteration durations grow and the arrival rate of new iterations tapers off. Your test quietly reduces the load at exactly the moment the system is struggling.
 
-In an **open model**, requests arrive at a target rate regardless of how fast the system responds, which is how real internet traffic behaves. Thousands of independent visitors do not wait for each other. In k6 the open model is implemented by the [arrival-rate executors](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/).
+In an **open model**, requests arrive at a target rate regardless of how fast the system responds, which is how real internet traffic behaves. Thousands of independent visitors do not wait for each other. In k6 the open model is implemented by the arrival-rate executors.
 
 Use a closed model to explore how many users a system supports with a fixed population, such as an internal tool. Use an open model to answer "what happens at 5,000 requests per second", which is almost always the question for a public site.
 
@@ -40,9 +40,9 @@ Use a closed model to explore how many users a system supports with a fixed popu
 
 ### The measurement bug that hides your worst latency
 
-The closed-model problem has a name. When the generator waits for slow responses before sending the next request, it never measures the requests that would have been sent during the stall. k6's docs describe this coupling between response time and test throughput as [what testing literature calls coordinated omission](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/).
+The closed-model problem has a name. When the generator waits for slow responses before sending the next request, it never measures the requests that would have been sent during the stall. k6's docs describe this coupling between response time and test throughput as what testing literature calls coordinated omission.
 
-The effect is that your p99 looks better than reality, because the generator politely stopped asking while the server was slow. Real users do not stop arriving. The fix is to [use an open model, which decouples the start of new iterations from iteration duration](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/).
+The effect is that your p99 looks better than reality, because the generator politely stopped asking while the server was slow. Real users do not stop arriving. The fix is to use an open model, which decouples the start of new iterations from iteration duration.
 
 ```js
 // k6: open model at a fixed arrival rate
@@ -69,14 +69,14 @@ Watch k6's `dropped_iterations` metric. If it rises, the generator ran out of VU
 
 ### Make sure the generator is not the bottleneck
 
-At this scale, the load generator fails before the system does more often than people expect. k6's guide says a single instance [can often drive 30,000 to 40,000 VUs and upwards of 300,000 requests per second](https://k6.io/docs/testing-guides/running-large-tests), but only on a well-sized, tuned machine. Simple scripts use about [1 to 5 MB per VU](https://k6.io/docs/testing-guides/running-large-tests), so 20,000 VUs can need tens of gigabytes of RAM.
+At this scale, the load generator fails before the system does more often than people expect. k6's guide says a single instance can often drive 30,000 to 40,000 VUs and upwards of 300,000 requests per second, but only on a well-sized, tuned machine. Simple scripts use about 1 to 5 MB per VU, so 20,000 VUs can need tens of gigabytes of RAM.
 
 Check these before you trust a single result:
 
-- **Open files.** Each connection is a file descriptor. The usual symptom is a [Too Many Open Files error](https://grafana.com/docs/k6/latest/set-up/fine-tune-os/). Raise `ulimit -n` well above your VU count.
-- **Ephemeral ports.** Every outgoing TCP connection to one destination consumes a local port, and the [default Linux range is only about 28,000 ports](https://yuechen-tech-notes.pages.dev/testing/load-testing/k6/k6-os-tuning). Widen `net.ipv4.ip_local_port_range` and enable `tcp_tw_reuse`.
-- **CPU headroom.** k6 recommends [keeping at least 20% of CPU idle](https://grafana.com/docs/k6/next/testing-guides/running-large-tests/) on the generator. A saturated generator adds its own latency to every measurement.
-- **Network bandwidth.** Many cloud instances have [1 Gbit/s links that may limit the load](https://grafana.com/docs/k6/next/testing-guides/running-large-tests/) you can generate.
+- **Open files.** Each connection is a file descriptor. The usual symptom is a Too Many Open Files error. Raise `ulimit -n` well above your VU count.
+- **Ephemeral ports.** Every outgoing TCP connection to one destination consumes a local port, and the default Linux range is only about 28,000 ports. Widen `net.ipv4.ip_local_port_range` and enable `tcp_tw_reuse`.
+- **CPU headroom.** k6 recommends keeping at least 20% of CPU idle on the generator. A saturated generator adds its own latency to every measurement.
+- **Network bandwidth.** Many cloud instances have 1 Gbit/s links that may limit the load you can generate.
 - **Response bodies.** Set `discardResponseBodies` unless your checks need them. It saves a lot of memory.
 
 When one machine is not enough, run several generators in different regions and aggregate the results. That also prevents a single network path from becoming the thing you are really testing.
@@ -101,7 +101,7 @@ Always test against an environment that matches production, including its CDN, W
 
 ### Measure percentiles, not averages
 
-Averages hide the users who are suffering. Latency distributions are right-skewed, and one worked example from ClickHouse shows a [mean of 80 ms alongside a p99 of 2.4 seconds](https://clickhouse.com/resources/engineering/percentiles-vs-averages). Google learned the same lesson and moved to measuring latency at the [95th and 99th percentiles](https://cacmb4.acm.org/magazines/2019/4/235621-metrics-that-matter) rather than the median.
+Averages hide the users who are suffering. Latency distributions are right-skewed, and one worked example from ClickHouse shows a mean of 80 ms alongside a p99 of 2.4 seconds. Google learned the same lesson and moved to measuring latency at the 95th and 99th percentiles rather than the median.
 
 Encode your pass criteria as thresholds so the test fails automatically:
 
@@ -145,9 +145,9 @@ In Node.js, one synchronous operation, such as large JSON parsing, image process
 
 ### 6. Timeouts and retry storms
 
-When a dependency slows down, aggressive retries multiply the load on it at the worst possible moment. As ClickHouse's tail latency guide points out, a retry after a long timeout [rescues the request but books its full wait into the tail](https://clickhouse.com/resources/engineering/tail-latency), and retry storms feed the queueing problem. Set explicit timeouts on every outbound call, retry with backoff and jitter, cap total retries, and add circuit breakers.
+When a dependency slows down, aggressive retries multiply the load on it at the worst possible moment. As ClickHouse's tail latency guide points out, a retry after a long timeout rescues the request but books its full wait into the tail, and retry storms feed the queueing problem. Set explicit timeouts on every outbound call, retry with backoff and jitter, cap total retries, and add circuit breakers.
 
-Fan-out makes all of this worse. When one page touches many backend services, the slowest one sets the pace. Dean and Barroso showed that when a request touches 100 backends, a one-in-a-hundred slow response at each backend [delays 63% of user requests](https://clickhouse.com/resources/engineering/percentiles-vs-averages).
+Fan-out makes all of this worse. When one page touches many backend services, the slowest one sets the pace. Dean and Barroso showed that when a request touches 100 backends, a one-in-a-hundred slow response at each backend delays 63% of user requests.
 
 ### Tune one thing at a time
 
@@ -166,15 +166,3 @@ If I were starting the cba.com.pk tests again, these are the things I would get 
 - Record every run, change one variable at a time, and keep the reports.
 
 That last point matters more than it sounds. I remember the scale of those tests, 15,000 to 25,000 concurrent users at roughly 4,000 to 7,000 requests per second, but not the exact p95 latency or error rate, so this article gives you methods rather than figures I cannot verify. Keep your reports. They are the evidence that turns "it handled the load" into a claim someone else can trust.
-
-## Sources
-
-- [Grafana k6: Open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/)
-- [Grafana k6: Running large tests](https://grafana.com/docs/k6/next/testing-guides/running-large-tests/)
-- [k6 (legacy docs): Running large tests](https://k6.io/docs/testing-guides/running-large-tests)
-- [Grafana k6: Fine-tune OS](https://grafana.com/docs/k6/latest/set-up/fine-tune-os/)
-- [TechBeacon: Queuing theory for performance test analysis](https://techbeacon.com/app-dev-testing/are-you-using-queuing-theory-accelerate-performance-test-analysis?amp)
-- [ACM Communications: Metrics that matter (Google SRE)](https://cacmb4.acm.org/magazines/2019/4/235621-metrics-that-matter)
-- [ClickHouse: Percentiles vs averages](https://clickhouse.com/resources/engineering/percentiles-vs-averages)
-- [ClickHouse: What is tail latency?](https://clickhouse.com/resources/engineering/tail-latency)
-- [k6 OS tuning notes: ephemeral port range](https://yuechen-tech-notes.pages.dev/testing/load-testing/k6/k6-os-tuning)
