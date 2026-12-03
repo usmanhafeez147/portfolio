@@ -10,10 +10,8 @@ const nav = [
   { href: "/#experience", label: "Experience" },
   { href: "/#projects", label: "Projects" },
   { href: "/#certifications", label: "Certifications" },
-  { href: "/#publications", label: "Writing" },
-  { href: "/blog", label: "Blog" },
-  { href: "/full-stack-developer-faisalabad", label: "Hire me" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/#writing", label: "Writing" },
+  { href: "/full-stack-developer-faisalabad", label: "Hire me", cta: true },
 ];
 
 export function Header() {
@@ -48,13 +46,17 @@ export function Header() {
         </Link>
         <nav
           aria-label="Primary"
-          className="hidden gap-6 text-sm text-muted md:flex"
+          className="hidden items-center gap-6 text-sm text-muted md:flex"
         >
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="hover:text-foreground"
+              className={
+                item.cta
+                  ? "rounded-full bg-accent px-4 py-1.5 font-medium text-background hover:opacity-90"
+                  : "hover:text-foreground"
+              }
             >
               {item.label}
             </Link>
@@ -97,7 +99,11 @@ export function Header() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="block rounded-lg px-2 py-3 text-base text-muted hover:bg-card hover:text-foreground"
+                className={
+                  item.cta
+                    ? "my-2 block rounded-lg bg-accent px-2 py-3 text-center text-base font-medium text-background"
+                    : "block rounded-lg px-2 py-3 text-base text-muted hover:bg-card hover:text-foreground"
+                }
                 onClick={() => setOpen(false)}
               >
                 {item.label}

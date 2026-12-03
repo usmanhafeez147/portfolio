@@ -210,17 +210,18 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="publications" eyebrow="Writing" title="Publications">
+        <Section id="writing" eyebrow="Writing" title="Articles and publications">
+          <span id="publications" className="block scroll-mt-24" aria-hidden="true" />
           <div className="grid gap-6">
             {publications.map((p) => (
               <a
                 key={p.doi}
                 href={p.url}
                 rel="noreferrer"
-                className="card rounded-2xl border border-line bg-card p-6"
+                className="card rounded-2xl border border-accent/40 bg-card p-6"
               >
                 <p className="text-sm text-muted">
-                  {p.venue} · {p.date}
+                  Publication · {p.venue} · {p.date}
                 </p>
                 <h3 className="mt-1 text-lg font-semibold">{p.title}</h3>
                 <p className="mt-3 text-muted">{p.summary}</p>
@@ -229,23 +230,22 @@ export default function Home() {
                 </p>
               </a>
             ))}
-          </div>
-        </Section>
-
-        <Section id="articles" eyebrow="Blog" title="Latest articles">
-          <div className="grid gap-6">
-            {posts.map((post) => (
+            {posts.slice(0, 4).map((post, i) => (
               <Link
                 key={post.slug}
+                id={i === 0 ? "articles" : undefined}
                 href={`/blog/${post.slug}`}
-                className="card rounded-2xl border border-line bg-card p-6"
+                className="card scroll-mt-24 rounded-2xl border border-line bg-card p-6"
               >
-                <time dateTime={post.published} className="text-sm text-muted">
-                  {new Date(`${post.published}T00:00:00Z`).toLocaleDateString(
-                    "en-GB",
-                    { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
-                  )}
-                </time>
+                <p className="text-sm text-muted">
+                  Article ·{" "}
+                  <time dateTime={post.published}>
+                    {new Date(`${post.published}T00:00:00Z`).toLocaleDateString(
+                      "en-GB",
+                      { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
+                    )}
+                  </time>
+                </p>
                 <h3 className="mt-1 text-lg font-semibold">{post.title}</h3>
                 <p className="mt-3 text-muted">{post.description}</p>
               </Link>
@@ -255,7 +255,7 @@ export default function Home() {
             href="/blog"
             className="mt-6 inline-block text-sm font-medium text-accent"
           >
-            All articles →
+            All {posts.length} articles →
           </Link>
         </Section>
 
