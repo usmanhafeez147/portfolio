@@ -11,6 +11,26 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "deploy-full-stack-app-linux-server-nginx",
+    title:
+      "Deploying a Full-Stack App on One Linux Server: Databases, Node Backends, Frontends and Nginx",
+    seoTitle: "Deploy a Full-Stack App on Ubuntu with Nginx | Usman Hafeez",
+    description:
+      "Deploy MySQL, MongoDB or PostgreSQL, a Node, Express or NestJS API and a React, Vue, Angular or Next.js frontend on one Ubuntu server with Nginx and HTTPS.",
+    published: "2026-12-03",
+    related: ["nextjs-cpanel-shared-hosting-swc-build-fails", "load-testing-20000-concurrent-users"],
+    keywords: [
+      "full stack deployment",
+      "deploy Node.js Ubuntu",
+      "Nginx reverse proxy",
+      "PM2",
+      "Certbot",
+      "MongoDB MySQL PostgreSQL",
+      "NestJS Express deployment",
+      "React Angular Vue deployment",
+    ],
+  },
+  {
     slug: "langgraph-agents-in-production",
     title: "Running LangGraph Agents in Production",
     seoTitle: "Running LangGraph Agents in Production | Usman Hafeez",
