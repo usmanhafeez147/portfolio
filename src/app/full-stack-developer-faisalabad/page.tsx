@@ -7,9 +7,9 @@ import { experience, profile, skillGroups } from "@/data/profile";
 
 const path = "/full-stack-developer-faisalabad";
 const url = `${profile.siteUrl}${path}`;
-const title = "Full-Stack Developer in Faisalabad, Pakistan";
+const title = "Full-Stack and Software Developer in Faisalabad";
 const description =
-  "Hire Usman Hafeez, a full-stack software engineer in Faisalabad with 9+ years in Next.js, Node.js, Python, AWS and AI. Remote, freelance or full-time.";
+  "Hire Usman Hafeez, a full-stack and software developer in Faisalabad (FSD) with 9+ years in web apps, Next.js, Node.js, Python, AWS and AI. Remote or freelance.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | ${profile.name}` },
@@ -35,6 +35,21 @@ export const metadata: Metadata = {
     "SaaS developer Pakistan",
     "freelance web developer Punjab",
     "hire software engineer Faisalabad",
+    "software developer in Faisalabad",
+    "software engineer in Faisalabad",
+    "full stack developer FSD",
+    "software engineer FSD",
+    "web developer FSD",
+    "website developer in Faisalabad",
+    "website development Faisalabad",
+    "expert web developer in Faisalabad",
+    "app developer in Faisalabad",
+    "MERN stack developer Faisalabad",
+    "Next.js developer Pakistan",
+    "full stack developer Pakistan",
+    "full stack developer remote Pakistan",
+    "full stack developer Upwork Pakistan",
+    "software house alternative Faisalabad",
   ],
   alternates: { canonical: path },
   openGraph: {
@@ -89,6 +104,26 @@ const faq = [
   {
     q: "Which tech stack do you use?",
     a: "Mostly TypeScript with Next.js, React, Node.js and NestJS, plus Python and FastAPI where it fits, on MongoDB, MySQL, PostgreSQL and Redis, deployed with Docker and Kubernetes on AWS. I also work with Laravel, Vue and Nuxt.",
+  },
+  {
+    q: "Are you a software developer, a web developer or a full-stack developer?",
+    a: "All three. People search for a software developer, software engineer, web developer, website developer, MERN stack developer or full-stack developer in Faisalabad, and on my projects the job is the same: I design, build and run the whole product, from the database and APIs to the website or web app your customers use.",
+  },
+  {
+    q: "Do you build websites and online stores for businesses in Faisalabad?",
+    a: "Yes. I build company websites, online stores and custom web apps with Next.js and React, fast and set up for Google search from day one. For example, I built a custom-tailoring online store with a 3D garment designer and its own shop admin.",
+  },
+  {
+    q: "Can you build a mobile app?",
+    a: "Yes. As an app developer in Faisalabad I build Android and iOS apps from one React Native codebase, with push notifications and the backend they talk to.",
+  },
+  {
+    q: "Should I hire a software house in Faisalabad or an independent developer?",
+    a: "A software house suits large projects that need many people at once. With me you work directly with the engineer who designs and writes your system, with no account managers in between, and I have led teams of four to six developers when a project needs more hands.",
+  },
+  {
+    q: "Can I hire you through Upwork?",
+    a: "Yes. You can hire me as a full-stack developer through Upwork, or contract with me directly by email or WhatsApp. Both work for fixed-price and hourly projects.",
   },
   {
     q: "Do you only work with companies in Faisalabad?",
@@ -163,12 +198,13 @@ export default function FullStackDeveloperFaisalabad() {
             ← {profile.name}
           </Link>
           <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
-            Full-Stack Developer in{" "}
+            Full-Stack and Software Developer in{" "}
             <span className="gradient-text">Faisalabad, Pakistan</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">
-            I am {profile.name}, a full-stack software engineer based in
-            Faisalabad with more than nine years of experience. I build SaaS
+            I am {profile.name}, a full-stack software engineer and software
+            developer based in Faisalabad (FSD) with more than nine years of
+            experience. I build SaaS
             platforms, APIs, cloud infrastructure and AI features end to end,
             and today I work as the System Architect and Full-Stack Tech Lead
             at Teamcube. Companies in Faisalabad, across Pakistan and abroad
@@ -198,6 +234,13 @@ export default function FullStackDeveloperFaisalabad() {
           eyebrow="What I build"
           title="Full-stack software engineering, front to back"
         >
+          <p className="mb-6 max-w-3xl leading-7 text-muted">
+            Whether you are looking for a web developer in Faisalabad for a
+            fast business website, a software engineer for a SaaS product, a
+            MERN stack or Next.js developer for a web app, or an app developer
+            for Android and iOS, you work with one experienced engineer who
+            covers the full stack.
+          </p>
           <ul className="grid gap-4 sm:grid-cols-2">
             {services.map((s) => (
               <li
