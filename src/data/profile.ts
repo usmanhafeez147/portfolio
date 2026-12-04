@@ -23,6 +23,10 @@ export const profile = {
     upwork: "https://www.upwork.com/freelancers/~01653fe16c02cc7163",
     fiverr: "https://www.fiverr.com/usmanhafeez447",
     freecodecamp: "https://www.freecodecamp.org/usmanhafeez147",
+    devto: "https://dev.to/usmanhafeez147",
+    hashnode: "https://usmanhafeez147.hashnode.dev",
+    medium: "https://medium.com/@usmanhafeez147",
+    blogger: "https://usmanhafeez147.blogspot.com",
   },
   alternateNames: ["Usman Abdul Hafeez", "usmanhafeez147"],
 };
@@ -74,11 +78,12 @@ export const skillGroups = [
       "LangChain and LangGraph",
       "Model Context Protocol (MCP)",
       "OpenAI Agent SDK",
+      "Ollama and local LLMs",
     ],
   },
   {
     name: "Also",
-    items: ["MQTT and IoT", "C++ on Linux", "Firebase Auth", "Multi-tenant SaaS", "RBAC"],
+    items: ["MQTT and IoT", "C++ on Linux", "Firebase Auth", "Telegram bots", "Multi-tenant SaaS", "RBAC"],
   },
 ];
 
