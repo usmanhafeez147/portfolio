@@ -11,6 +11,25 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "local-llm-for-coding-qwen-ollama",
+    title: "Choosing a Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder on Ollama",
+    seoTitle: "Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder | Usman Hafeez",
+    description:
+      "Real Ollama benchmarks for Qwen2.5-Coder 7B on a MacBook Air, how Qwen3-Coder 30B compares on a GPU, how to measure speed yourself and which model to pick.",
+    published: "2026-12-04",
+    related: ["guardrails-for-ai-coding-agents", "langgraph-agents-in-production"],
+    keywords: [
+      "local LLM for coding",
+      "Ollama",
+      "Qwen2.5-Coder",
+      "Qwen3-Coder",
+      "Ollama benchmark",
+      "tokens per second",
+      "n8n AI agent",
+      "Apple Silicon LLM",
+    ],
+  },
+  {
     slug: "deploy-full-stack-app-linux-server-nginx",
     title:
       "Deploying a Full-Stack App on One Linux Server: Databases, Node Backends, Frontends and Nginx",
