@@ -281,10 +281,10 @@ export default function Home() {
           </Link>
         </Section>
 
-        <Section id="contact" eyebrow="Contact" title="Hire me for remote or freelance work">
+        <Section id="contact" eyebrow="Contact" title="Hire a remote full-stack developer from Pakistan">
           <p className="max-w-2xl text-lg leading-8 text-muted">
-            I am open to full-time remote roles as a tech lead or system
-            architect, and I can work UK hours. I also take on contract work for
+            I am open to full-time remote roles as a tech lead, software
+            architect or senior full-stack engineer, and I can work UK hours. I also take on contract work for
             SaaS builds, codebase takeovers, cloud migrations and AI features.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
