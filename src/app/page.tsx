@@ -259,6 +259,20 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          {posts.length > 4 && (
+            <ul className="mt-6 grid gap-2 sm:grid-cols-2">
+              {posts.slice(4).map((post) => (
+                <li key={post.slug}>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="text-muted underline-offset-4 hover:text-accent hover:underline"
+                  >
+                    {post.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <Link
             href="/blog"
             className="mt-6 inline-block text-sm font-medium text-accent"
