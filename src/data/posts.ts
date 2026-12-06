@@ -11,6 +11,25 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "webmcp-make-website-agent-ready",
+    title: "WebMCP: How to Make Your Website Usable by AI Agents",
+    seoTitle: "WebMCP Tutorial: Make Your Website Agent-Ready | Usman Hafeez",
+    description:
+      "A practical WebMCP guide: the declarative form API, registerTool with document.modelContext, a Next.js hook, security rules and how to test tools in Chrome.",
+    published: "2026-12-06",
+    related: ["mcp-server-ai-assistant-fleet-data", "guardrails-for-ai-coding-agents"],
+    keywords: [
+      "WebMCP",
+      "WebMCP tutorial",
+      "document.modelContext",
+      "registerTool",
+      "agent-ready website",
+      "AI agents browser",
+      "Model Context Protocol",
+      "Chrome origin trial",
+    ],
+  },
+  {
     slug: "kubernetes-1-38-upgrade-checklist",
     title: "Kubernetes 1.38 Upgrade Checklist: What to Check Before You Upgrade",
     seoTitle: "Kubernetes 1.38 Upgrade Checklist and Breaking Changes | Usman Hafeez",
