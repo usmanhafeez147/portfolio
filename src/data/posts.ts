@@ -11,6 +11,25 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "kubernetes-1-38-upgrade-checklist",
+    title: "Kubernetes 1.38 Upgrade Checklist: What to Check Before You Upgrade",
+    seoTitle: "Kubernetes 1.38 Upgrade Checklist and Breaking Changes | Usman Hafeez",
+    description:
+      "Kubernetes 1.38 breaking changes explained: the kubelet cgroup driver change, containerd 2.x, cgroup v2, LimitedSwap, removed kubectl variables, and an upgrade order.",
+    published: "2026-12-06",
+    related: ["multi-tenant-saas-aws-eks", "load-testing-20000-concurrent-users"],
+    keywords: [
+      "Kubernetes 1.38",
+      "Kubernetes 1.38 breaking changes",
+      "Kubernetes upgrade checklist",
+      "kubelet cgroup driver",
+      "LegacyCgroupDriverFallback",
+      "containerd 2",
+      "cgroup v2",
+      "EKS upgrade",
+    ],
+  },
+  {
     slug: "local-llm-for-coding-qwen-ollama",
     title: "Choosing a Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder on Ollama",
     seoTitle: "Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder | Usman Hafeez",
