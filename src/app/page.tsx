@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { posts } from "@/data/posts";
 import { Section, Tag } from "@/components/Section";
+import { JsonLd } from "@/components/JsonLd";
+import { ids, personRef } from "@/lib/schema";
 import {
   certifications,
   education,
@@ -10,9 +13,49 @@ import {
   profile,
   projects,
   publications,
+  SITE_UPDATED,
   skillGroups,
   stats,
 } from "@/data/profile";
+
+const pageTitle = `${profile.fullName} (${profile.name}) | System Architect & Tech Lead`;
+
+export const metadata: Metadata = {
+  title: { absolute: pageTitle },
+  alternates: { canonical: "/" },
+};
+
+// ProfilePage lives only here, so Google reads the homepage (and no other
+// URL) as the official profile page for the Person entity.
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": ids.profilePage,
+  url: `${profile.siteUrl}/`,
+  name: pageTitle,
+  inLanguage: "en",
+  isPartOf: { "@id": ids.website },
+  mainEntity: personRef,
+  dateModified: SITE_UPDATED,
+};
+
+const services = [
+  {
+    href: "/saas-system-architect",
+    title: "SaaS system architecture",
+    text: "Multi-tenant SaaS on AWS EKS and Kubernetes, CI/CD and cloud cost reduction.",
+  },
+  {
+    href: "/agentic-ai-architect",
+    title: "Agentic AI engineering",
+    text: "LangGraph and LangChain agents, RAG and MCP servers wired into real products.",
+  },
+  {
+    href: "/full-stack-developer-faisalabad",
+    title: "Full-stack development in Faisalabad",
+    text: "Web apps, APIs and SaaS builds for teams in Faisalabad, Pakistan and abroad.",
+  },
+];
 
 const linkClass =
   "rounded-full border border-line bg-card px-6 py-3 text-sm font-medium transition hover:border-accent hover:text-accent";
@@ -20,6 +63,7 @@ const linkClass =
 export default function Home() {
   return (
     <>
+      <JsonLd data={profileJsonLd} />
       <Header />
       <main id="top" className="mx-auto w-full max-w-5xl flex-1 px-5 sm:px-6">
         <section className="py-12 sm:py-28">
@@ -33,10 +77,11 @@ export default function Home() {
                 Open to full-time remote roles
               </p>
               <h1 className="mt-6 text-4xl font-semibold tracking-tight min-[400px]:text-5xl sm:text-7xl">
-                Hi, I am <span className="gradient-text">{profile.name}</span>
+                Hi, I am{" "}
+                <span className="gradient-text">{profile.fullName}</span>
               </h1>
               <p className="mt-5 text-xl font-medium sm:text-2xl">
-                {profile.title}
+                {profile.name}, {profile.title}
               </p>
               <p className="mt-1 text-muted">
                 <Link
@@ -49,7 +94,7 @@ export default function Home() {
             </div>
             <Image
               src="/usman-hafeez.jpg"
-              alt={`${profile.name}, ${profile.title}`}
+              alt={`${profile.fullName} - ${profile.title}`}
               width={400}
               height={400}
               priority
@@ -57,7 +102,9 @@ export default function Home() {
             />
           </div>
           <p className="mt-8 max-w-2xl text-lg leading-8 text-muted">
-            {profile.tagline}
+            {profile.tagline} Over 9+ years I have led multi-tenant SaaS on
+            AWS EKS, cut cloud costs by 20 to 40%, and built agentic AI with
+            LangGraph and MCP.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
@@ -98,6 +145,25 @@ export default function Home() {
             ))}
           </dl>
         </section>
+
+        <Section id="services" eyebrow="Services" title="What I can build for you">
+          <ul className="grid gap-6 sm:grid-cols-3">
+            {services.map((s) => (
+              <li key={s.href}>
+                <Link
+                  href={s.href}
+                  className="card block h-full rounded-2xl border border-line bg-card p-6 transition hover:border-accent"
+                >
+                  <h3 className="font-semibold">{s.title}</h3>
+                  <p className="mt-2 leading-7 text-muted">{s.text}</p>
+                  <span className="mt-4 inline-block text-sm font-medium text-accent">
+                    Learn more →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
         <Section
           id="about"
@@ -342,13 +408,20 @@ export default function Home() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted sm:px-6">
-          {profile.name}, full-stack software engineer in Faisalabad,
-          Pakistan.{" "}
+          {profile.fullName} ({profile.name}), {profile.title}.{" "}
+          <Link href="/saas-system-architect" className="hover:text-accent">
+            SaaS architecture
+          </Link>
+          {" · "}
+          <Link href="/agentic-ai-architect" className="hover:text-accent">
+            Agentic AI
+          </Link>
+          {" · "}
           <Link
             href="/full-stack-developer-faisalabad"
             className="hover:text-accent"
           >
-            Hire a full-stack developer
+            Full-stack developer in Faisalabad
           </Link>
           . I also run{" "}
           <a href="https://thewebsters.tech" className="hover:text-accent">

@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/data/posts";
-import { profile } from "@/data/profile";
+import { profile, SITE_UPDATED } from "@/data/profile";
 
-// Update this when the homepage content changes, so lastmod stays truthful.
-const SITE_UPDATED = "2026-12-03";
+// Landing pages that each target a distinct intent (no overlap with "/").
+const landingPages = [
+  "/saas-system-architect",
+  "/agentic-ai-architect",
+  "/full-stack-developer-faisalabad",
+];
 
 const latestPost = posts
   .map((post) => post.published)
@@ -20,12 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
       images: [`${profile.siteUrl}/usman-hafeez.jpg`],
     },
-    {
-      url: `${profile.siteUrl}/full-stack-developer-faisalabad`,
+    ...landingPages.map((path) => ({
+      url: `${profile.siteUrl}${path}`,
       lastModified: new Date(`${SITE_UPDATED}T00:00:00Z`),
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.9,
-    },
+    })),
     {
       url: `${profile.siteUrl}/blog`,
       lastModified: new Date(`${latestPost ?? SITE_UPDATED}T00:00:00Z`),

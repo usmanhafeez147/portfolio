@@ -5,126 +5,47 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { certifications, education, profile } from "@/data/profile";
+import { JsonLd } from "@/components/JsonLd";
+import { ids } from "@/lib/schema";
 import "./globals.css";
 
-const title = `${profile.name} | Full-Stack Software Engineer, Faisalabad`;
+const title = `${profile.fullName} (${profile.name}) | System Architect & Tech Lead`;
 const description =
-  "Usman Hafeez, full-stack software engineer and developer in Faisalabad, Pakistan: 9+ years in Next.js, Node.js, Python, AWS and AI agents. Remote or local.";
+  "Usman Abdul Hafeez (Usman Hafeez) is a System Architect and Full-Stack Tech Lead: 9+ years in multi-tenant SaaS, AWS EKS, Kubernetes and agentic AI.";
 
 const longDescription =
-  "Usman Hafeez is a full-stack software engineer, System Architect and Full-Stack Tech Lead in Faisalabad, Pakistan, with 9+ years of experience building multi-tenant SaaS platforms, cloud infrastructure on AWS EKS and Kubernetes, and AI agents and RAG pipelines with Node.js, NestJS, Next.js, React, Python, LangChain and LangGraph.";
+  "Usman Abdul Hafeez, known as Usman Hafeez (usmanhafeez147), is a System Architect and Full-Stack Tech Lead based in Faisalabad, Pakistan, with 9+ years of experience building multi-tenant SaaS platforms, cloud infrastructure on AWS EKS and Kubernetes, and agentic AI systems with LangChain, LangGraph and the Model Context Protocol.";
 
+// Site-wide defaults. Each page sets its own canonical, so nothing here
+// is inherited by routes (or 404s) that should not point at the homepage.
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: { default: title, template: `%s | ${profile.name}` },
   description,
   applicationName: `${profile.name} Portfolio`,
-  authors: [{ name: profile.name, url: profile.siteUrl }],
-  creator: profile.name,
-  publisher: profile.name,
+  authors: [{ name: profile.fullName, url: profile.siteUrl }],
+  creator: profile.fullName,
+  publisher: profile.fullName,
   category: "technology",
   keywords: [
-    "Usman Hafeez",
     "Usman Abdul Hafeez",
+    "Usman Hafeez",
     "usmanhafeez147",
     "System Architect",
     "Full-Stack Tech Lead",
-    "Full-Stack Developer",
-    "Senior Full-Stack Engineer",
-    "Full-Stack Developer Pakistan",
-    "Full-Stack Developer in Faisalabad",
-    "Full-Stack Software Engineer",
-    "Full-Stack Software Engineer Pakistan",
-    "Software Engineer Faisalabad",
-    "Remote Full-Stack Developer",
-    "Hire Full-Stack Developer",
-    "Freelance Full-Stack Developer",
-    "Next.js developer",
-    "Node.js developer",
-    "NestJS developer",
-    "React developer",
-    "TypeScript developer",
-    "Python developer",
-    "FastAPI",
-    "MERN stack",
-    "MongoDB",
-    "MySQL",
-    "Redis",
-    "AWS architect",
+    "Agentic AI Engineer",
+    "Agentic AI Architect",
+    "SaaS System Architect",
+    "Multi-tenant SaaS architecture",
     "AWS EKS",
     "Kubernetes",
-    "Docker",
-    "Terraform",
-    "CI/CD",
-    "DevOps engineer",
-    "Cloud architect",
-    "Multi-tenant SaaS",
-    "SaaS development",
-    "Microservices architecture",
-    "AI engineer",
-    "AI agents",
-    "RAG",
     "LangChain",
     "LangGraph",
-    "MCP server",
-    "n8n automation",
-    "MQTT and IoT",
-    "Usman Hafeez developer",
-    "Usman Hafeez software engineer",
-    "Usman Hafeez Faisalabad",
-    "Software Architect Pakistan",
-    "Tech Lead Pakistan",
-    "Remote Software Engineer Pakistan",
-    "Web Developer Faisalabad",
-    "Full-Stack Developer Punjab",
-    "Backend Developer Pakistan",
-    "Express.js developer",
-    "Laravel developer",
-    "PHP developer",
-    "Vue.js and Nuxt developer",
-    "PostgreSQL",
-    "Nginx",
-    "Google Cloud Platform",
-    "GitHub Actions",
-    "Firebase Auth",
-    "WebSockets and Socket.IO",
-    "Real-time GPS tracking",
-    "Fleet management software",
-    "API development",
-    "System design",
-    "OpenAI Agents SDK",
-    "Ollama and local LLMs",
-    "Telegram bot developer",
-    "Zendesk integration",
-    "C++ Linux developer",
-    "IoT developer",
-    "Faisalabad",
-    "Pakistan",
-    "full stack developer pakistan",
-    "hire full stack developer pakistan",
-    "full stack developer remote pakistan",
-    "freelance web developer pakistan",
-    "freelance full stack developer pakistan",
-    "mern stack developer pakistan",
-    "hire react developers in pakistan",
-    "next.js developer pakistan",
-    "devops engineer pakistan",
-    "aws devops engineer pakistan",
-    "ai developer pakistan",
-    "pakistani ai developer",
-    "saas developer pakistan",
-    "hire full stack developer",
-    "hiring full stack developer remote",
-    "hire nextjs developers",
-    "hire aws devops engineer",
-    "ai agent developer for hire",
-    "langgraph developer",
-    "mcp server developer",
-    "saas developer",
-    "multi-tenant saas developer",
-    "next js developer portfolio",
+    "Model Context Protocol",
+    "Next.js",
+    "Node.js",
+    "TypeScript",
   ],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -166,10 +87,11 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${profile.siteUrl}/#person`,
+      "@id": ids.person,
       name: profile.name,
       alternateName: profile.alternateNames,
       givenName: "Usman",
+      additionalName: "Abdul",
       familyName: "Hafeez",
       url: profile.siteUrl,
       jobTitle: profile.title,
@@ -184,6 +106,7 @@ const jsonLd = {
       email: profile.email,
       worksFor: {
         "@type": "Organization",
+        "@id": ids.teamcube,
         name: "Teamcube",
         url: "https://teamcube.io",
       },
@@ -194,7 +117,7 @@ const jsonLd = {
         contentUrl: `${profile.siteUrl}/usman-hafeez.jpg`,
         width: 400,
         height: 400,
-        caption: "Usman Hafeez (Usman Abdul Hafeez), System Architect and Full-Stack Tech Lead",
+        caption: "Usman Abdul Hafeez (Usman Hafeez), System Architect and Full-Stack Tech Lead",
       },
       description: longDescription,
       address: {
@@ -202,7 +125,12 @@ const jsonLd = {
         addressLocality: "Faisalabad",
         addressCountry: "PK",
       },
-      alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
+      // Past employers go in alumniOf; worksFor holds only the current one.
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: education.school },
+        { "@type": "Organization", name: "DevStrings", url: "https://devstrings.com" },
+        { "@type": "Organization", name: "Dot Kreativ" },
+      ],
       knowsAbout: [
         "Full-stack development",
         "System architecture",
@@ -232,6 +160,7 @@ const jsonLd = {
         "DevOps",
         "MQTT",
         "Internet of Things",
+        "Agentic AI",
         "AI agents",
         "Retrieval-augmented generation",
         "LangChain",
@@ -277,17 +206,12 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": `${profile.siteUrl}/#website`,
+      "@id": ids.website,
       url: profile.siteUrl,
       name: `${profile.name} Portfolio`,
+      alternateName: [profile.fullName, profile.handle],
       inLanguage: "en",
-      publisher: { "@id": `${profile.siteUrl}/#person` },
-    },
-    {
-      "@type": "ProfilePage",
-      url: profile.siteUrl,
-      name: title,
-      mainEntity: { "@id": `${profile.siteUrl}/#person` },
+      publisher: { "@id": ids.person },
     },
   ],
 };
@@ -301,10 +225,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         {children}
         <Analytics />
         <SpeedInsights />
