@@ -8,7 +8,7 @@ Personal website of Usman Hafeez, System Architect and Full-Stack Tech Lead base
 
 - **Portfolio:** summary, skills, experience, projects, certifications and contact details on a single fast page.
 - **Engineering blog:** long-form technical articles on SaaS architecture, AWS and Kubernetes, AI agents, local LLMs, Next.js and DevOps, written in Markdown.
-- **Landing page:** `/full-stack-developer-faisalabad`, a focused page for clients looking for a full-stack developer in Faisalabad.
+- **Landing pages:** `/saas-system-architect`, `/agentic-ai-architect` and `/full-stack-developer-faisalabad`, each aimed at one search intent so they do not compete with the homepage, which targets the name.
 - **SEO built in:** per-page metadata, JSON-LD structured data, generated Open Graph and Twitter images, an XML sitemap, robots.txt, a web manifest and IndexNow submission.
 
 ## Tech stack
@@ -27,7 +27,8 @@ content/blog/          Markdown source of every article
 public/                Static files: profile photo, article images, verification files
 scripts/indexnow.mjs   Submits the live sitemap to IndexNow after a deploy
 src/app/               Routes: home, blog, article pages, landing page, sitemap, robots, OG images
-src/components/        Shared UI (header, sections)
+src/components/        Shared UI (header, sections, JSON-LD, service landing layout)
+src/lib/schema.ts      Shared JSON-LD ids and the Service landing-page graph
 src/data/profile.ts    All portfolio content: summary, skills, experience, projects
 src/data/posts.ts      Article metadata: title, SEO title, description, date, keywords, related posts
 src/lib/posts.ts       Loads and renders article Markdown
