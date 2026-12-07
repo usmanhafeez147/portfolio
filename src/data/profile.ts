@@ -1,5 +1,9 @@
+/** Bump when homepage or landing-page content changes; feeds the sitemap and ProfilePage. */
+export const SITE_UPDATED = "2026-12-07";
+
 export const profile = {
   name: "Usman Hafeez",
+  fullName: "Usman Abdul Hafeez",
   handle: "usmanhafeez147",
   title: "System Architect and Full-Stack Tech Lead",
   location: "Faisalabad, Pakistan",
