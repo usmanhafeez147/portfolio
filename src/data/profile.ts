@@ -224,6 +224,12 @@ export const projects = [
 
 export const certifications = [
   {
+    name: "Python",
+    issuer: "freeCodeCamp",
+    issued: "December 2026",
+    url: "https://www.freecodecamp.org/certification/usmanhafeez147/python-v9",
+  },
+  {
     name: "Front End Development Libraries",
     issuer: "freeCodeCamp",
     issued: "November 2026",
