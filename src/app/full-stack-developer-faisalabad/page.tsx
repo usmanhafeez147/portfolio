@@ -4,17 +4,20 @@ import { Header } from "@/components/Header";
 import { Section, Tag } from "@/components/Section";
 import { posts } from "@/data/posts";
 import { experience, profile, skillGroups } from "@/data/profile";
+import { JsonLd } from "@/components/JsonLd";
+import { personRef } from "@/lib/schema";
 
 const path = "/full-stack-developer-faisalabad";
 const url = `${profile.siteUrl}${path}`;
-const title = "Full-Stack and Software Developer in Faisalabad";
+const title = "Full-Stack Developer and System Architect in Faisalabad";
 const description =
-  "Hire Usman Hafeez, a full-stack and software developer in Faisalabad (FSD) with 9+ years in web apps, Next.js, Node.js, Python, AWS and AI. Remote or freelance.";
+  "Hire Usman Hafeez, a full-stack developer and system architect in Faisalabad with 9+ years in web apps, Next.js, Node.js, Python, AWS and AI. Remote or local.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | ${profile.name}` },
   description,
   keywords: [
+    "system architect Faisalabad",
     "full stack developer in Faisalabad",
     "full stack software engineer",
     "full stack software engineer Pakistan",
@@ -49,39 +52,33 @@ export const metadata: Metadata = {
     "full stack developer Pakistan",
     "full stack developer remote Pakistan",
     "full stack developer Upwork Pakistan",
-    "software house alternative Faisalabad",
     "full stack developer faisalabad",
     "full stack software engineer faisalabad",
     "custom software development faisalabad",
     "web developer in faisalabad",
     "web development faisalabad",
-    "best web developer in faisalabad",
     "ecommerce website development faisalabad",
     "web design in faisalabad",
     "website design in faisalabad",
     "mobile app development faisalabad",
     "android app developer faisalabad",
     "node js developer faisalabad",
-    "software house in faisalabad",
-    "best software house in faisalabad",
-    "software companies in faisalabad",
     "freelancer in faisalabad",
-    "it company in faisalabad",
-    "best it company in faisalabad",
-    "top it companies in faisalabad",
     "full-stack developer upwork pakistan",
   ],
   alternates: { canonical: path },
   openGraph: {
-    type: "profile",
+    type: "website",
     url: path,
     title: `${title} | ${profile.name}`,
     description,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${title} | ${profile.name}`,
     description,
+    images: ["/opengraph-image"],
   },
 };
 
@@ -97,10 +94,14 @@ const services = [
   {
     name: "Cloud, DevOps and scaling",
     text: "AWS (including EKS), Kubernetes, Docker, Terraform and GitHub Actions. Zero-downtime deploys, monitoring, cost control and load testing; I have load-tested a system at 15,000 to 25,000 concurrent users.",
+    href: "/saas-system-architect",
+    more: "SaaS system architecture",
   },
   {
     name: "AI agents and RAG",
     text: "AI features inside real products: agents with LangChain and LangGraph, RAG pipelines, MCP servers and the OpenAI Agent SDK, with tracing and guardrails so they are safe to run.",
+    href: "/agentic-ai-architect",
+    more: "Agentic AI engineering",
   },
   {
     name: "Real-time and IoT",
@@ -127,7 +128,7 @@ const faq = [
   },
   {
     q: "Are you a software developer, a web developer or a full-stack developer?",
-    a: "All three. People search for a software developer, software engineer, web developer, website developer, MERN stack developer or full-stack developer in Faisalabad, and on my projects the job is the same: I design, build and run the whole product, from the database and APIs to the website or web app your customers use.",
+    a: "All three, in practice. On my projects I design, build and run the whole product, from the database and APIs to the website or web app your customers use, and I act as the system architect when the product needs one.",
   },
   {
     q: "Do you build websites and online stores for businesses in Faisalabad?",
@@ -169,7 +170,8 @@ const jsonLd = {
       name: `${title} | ${profile.name}`,
       description,
       inLanguage: "en",
-      about: { "@id": `${profile.siteUrl}/#person` },
+      about: { "@id": `${url}#service` },
+      author: personRef,
       breadcrumb: { "@id": `${url}#breadcrumb` },
     },
     {
@@ -178,7 +180,7 @@ const jsonLd = {
       name: "Full-stack software development",
       serviceType: "Full-stack web and software development",
       description,
-      provider: { "@id": `${profile.siteUrl}/#person` },
+      provider: personRef,
       areaServed: [
         { "@type": "City", name: "Faisalabad" },
         { "@type": "Country", name: "Pakistan" },
@@ -217,16 +219,13 @@ export default function FullStackDeveloperFaisalabad() {
     <>
       <Header />
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 sm:px-6">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         <section className="py-12 sm:py-24">
           <Link href="/" className="text-sm text-muted hover:text-accent">
             ← {profile.name}
           </Link>
           <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
-            Full-Stack and Software Developer in{" "}
+            Full-Stack Developer and System Architect in{" "}
             <span className="gradient-text">Faisalabad, Pakistan</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">
@@ -277,6 +276,14 @@ export default function FullStackDeveloperFaisalabad() {
               >
                 <h3 className="text-lg font-semibold">{s.name}</h3>
                 <p className="mt-2 leading-7 text-muted">{s.text}</p>
+                {"href" in s && s.href && (
+                  <Link
+                    href={s.href}
+                    className="mt-3 inline-block text-sm font-medium text-accent"
+                  >
+                    {s.more} →
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -384,7 +391,19 @@ export default function FullStackDeveloperFaisalabad() {
       </main>
       <footer className="border-t border-line">
         <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-muted sm:px-6">
-          {profile.name}, full-stack software engineer in Faisalabad, Pakistan.
+          {profile.fullName} ({profile.name}), full-stack developer and system
+          architect in Faisalabad, Pakistan.{" "}
+          <Link href="/" className="hover:text-accent">
+            Portfolio
+          </Link>
+          {" · "}
+          <Link href="/saas-system-architect" className="hover:text-accent">
+            SaaS architecture
+          </Link>
+          {" · "}
+          <Link href="/agentic-ai-architect" className="hover:text-accent">
+            Agentic AI
+          </Link>
         </div>
       </footer>
     </>
