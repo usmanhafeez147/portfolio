@@ -11,6 +11,25 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "time-space-complexity-asymptotic-notations",
+    title: "Analyzing Algorithm Efficiency: Time Complexity, Space Complexity",
+    seoTitle: "Time and Space Complexity, Big O Explained | Usman Hafeez",
+    description:
+      "Find the time and space complexity of any algorithm: Big O, Omega and Theta, loops, recurrences, the Master Theorem and amortized analysis, with examples.",
+    published: "2026-12-07",
+    related: ["load-testing-20000-concurrent-users", "multi-tenant-saas-aws-eks"],
+    keywords: [
+      "time complexity",
+      "space complexity",
+      "asymptotic notation",
+      "Big O notation",
+      "Big Theta",
+      "Big Omega",
+      "Master Theorem",
+      "amortized analysis",
+    ],
+  },
+  {
     slug: "webmcp-make-website-agent-ready",
     title: "WebMCP: How to Make Your Website Usable by AI Agents",
     seoTitle: "WebMCP Tutorial: Make Your Website Agent-Ready | Usman Hafeez",
