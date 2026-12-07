@@ -176,3 +176,20 @@ body::before {
   width: 100%;
   height: auto;
 }
+.article-body table {
+  display: block;
+  margin-top: 1.25rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.article-body th,
+.article-body td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.article-body th {
+  font-weight: 600;
+}
