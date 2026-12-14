@@ -11,6 +11,24 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "snookerapp-digital-scoreboard-for-snooker-clubs",
+    title: "Building SnookerApp: Why Snooker Clubs Need a Digital Scoreboard and Back Office",
+    seoTitle: "SnookerApp: Snooker Scoring and Club Management App | Usman Hafeez",
+    description:
+      "Why snooker clubs in Pakistan need software, and how SnookerApp scores every shot by the rules, runs tables, members and tournaments, and keeps results fair.",
+    published: "2026-12-14",
+    related: ["mcp-server-ai-assistant-fleet-data", "multi-tenant-saas-aws-eks"],
+    keywords: [
+      "snooker scoring app",
+      "snooker club management software",
+      "snooker scoreboard",
+      "snooker tournament software",
+      "snooker app Pakistan",
+      "cue sports platform",
+      "SnookerApp",
+    ],
+  },
+  {
     slug: "time-space-complexity-asymptotic-notations",
     title: "Analyzing Algorithm Efficiency: Time Complexity, Space Complexity",
     seoTitle: "Time and Space Complexity, Big O Explained | Usman Hafeez",
