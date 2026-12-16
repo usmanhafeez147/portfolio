@@ -4,6 +4,10 @@ export type Post = {
   seoTitle: string;
   description: string;
   published: string;
+  /** Last meaningful content change (YYYY-MM-DD); defaults to `published`. */
+  updated?: string;
+  /** Topic the article belongs to (Open Graph article:section). */
+  section?: string;
   keywords: string[];
   /** Slugs of related posts, shown under the article. */
   related: string[];
@@ -11,13 +15,135 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "snooker-ball-physics-javascript",
+    title: "Writing Snooker Ball Physics from Scratch in JavaScript",
+    seoTitle: "Snooker Physics in JavaScript from Scratch | Usman Hafeez",
+    description:
+      "How I wrote snooker ball physics in JavaScript for a mobile game: sliding and rolling, screw and side, cushion impacts, pocket jaws and a deterministic step.",
+    published: "2026-12-16",
+    section: "Game development",
+    related: ["snooker-rules-engine-server-and-app", "snooker-ai-opponent-online-multiplayer"],
+    keywords: [
+      "snooker physics",
+      "billiards physics engine",
+      "JavaScript physics",
+      "ball spin simulation",
+      "cushion collision model",
+      "React Native game",
+      "three.js",
+      "Snooker Nova",
+    ],
+  },
+  {
+    slug: "snooker-rules-engine-server-and-app",
+    title: "One Snooker Rules Engine for the Server and the App",
+    seoTitle: "Snooker Scoring Rules Engine in JavaScript | Usman Hafeez",
+    description:
+      "A pure-function snooker rules engine that scores club frames on a Node.js server and referees a mobile game: fouls, penalties, Century and offline undo.",
+    published: "2026-12-16",
+    section: "Software architecture",
+    related: ["snooker-ball-physics-javascript", "snookerapp-digital-scoreboard-for-snooker-clubs"],
+    keywords: [
+      "snooker rules engine",
+      "snooker scoring rules",
+      "snooker foul rules",
+      "pure functions",
+      "offline first",
+      "undo redo queue",
+      "Node.js",
+      "Snooker Nova",
+    ],
+  },
+  {
+    slug: "snooker-ai-opponent-online-multiplayer",
+    title: "A Snooker Computer Opponent and Online Frames Without a Game Server",
+    seoTitle: "Snooker AI Opponent and Online Multiplayer | Usman Hafeez",
+    description:
+      "How a snooker computer player picks pots, position and safety by simulating shots, and how two phones play online frames with no physics server.",
+    published: "2026-12-16",
+    section: "Game development",
+    related: ["snooker-ball-physics-javascript", "live-gps-tracking-socket-io-redis"],
+    keywords: [
+      "snooker AI",
+      "game AI opponent",
+      "ghost ball method",
+      "turn-based multiplayer",
+      "Socket.IO",
+      "optimistic concurrency",
+      "deterministic simulation",
+      "Snooker Nova",
+    ],
+  },
+  {
+    slug: "track-brand-visibility-chatgpt-gemini-claude-perplexity",
+    title: "Tracking How ChatGPT, Gemini, Claude and Perplexity Talk About Your Brand",
+    seoTitle: "Track Brand Visibility in ChatGPT and Gemini | Usman Hafeez",
+    description:
+      "How I built AI search visibility tracking: asking ChatGPT, Gemini, Claude and Perplexity with web search, then reading mentions, place, citations and sentiment.",
+    published: "2026-12-16",
+    section: "AI and search",
+    related: ["keyword-research-dataforseo-caching-plan-limits", "webmcp-make-website-agent-ready"],
+    keywords: [
+      "AI search visibility",
+      "brand visibility in ChatGPT",
+      "generative engine optimization",
+      "AI share of voice",
+      "LLM citations",
+      "Perplexity Sonar API",
+      "OpenAI web search",
+      "Gemini grounding",
+    ],
+  },
+  {
+    slug: "keyword-research-dataforseo-caching-plan-limits",
+    title:
+      "Building Keyword Research on DataForSEO: Caching Paid API Calls and Enforcing Plan Limits",
+    seoTitle: "Keyword Research API with DataForSEO | Usman Hafeez",
+    description:
+      "Building keyword research on the DataForSEO API: volume, difficulty and intent, a week-long cache shared across tenants, and atomic plan limits.",
+    published: "2026-12-16",
+    section: "SEO",
+    related: ["track-brand-visibility-chatgpt-gemini-claude-perplexity", "multi-tenant-saas-aws-eks"],
+    keywords: [
+      "DataForSEO API",
+      "keyword research tool",
+      "search volume API",
+      "API caching",
+      "SaaS usage limits",
+      "MongoDB atomic update",
+      "multi-tenant SaaS",
+      "Node.js",
+    ],
+  },
+  {
+    slug: "mcp-connector-saas-propose-dont-act",
+    title: "An MCP Connector for a SaaS That Proposes but Never Acts",
+    seoTitle: "Safe MCP Connector for a SaaS Product | Usman Hafeez",
+    description:
+      "An MCP connector that lets AI assistants read a SaaS workspace and propose campaigns but never send: hashed keys, untrusted-text tags and human approval.",
+    published: "2026-12-16",
+    section: "AI agents",
+    related: ["mcp-server-ai-assistant-fleet-data", "guardrails-for-ai-coding-agents"],
+    keywords: [
+      "MCP server",
+      "MCP connector",
+      "Model Context Protocol",
+      "prompt injection",
+      "human in the loop",
+      "AI agent security",
+      "JSON-RPC",
+      "SaaS API keys",
+    ],
+  },
+  {
     slug: "snookerapp-digital-scoreboard-for-snooker-clubs",
     title: "Building SnookerApp: Why Snooker Clubs Need a Digital Scoreboard and Back Office",
-    seoTitle: "SnookerApp: Snooker Scoring and Club Management App | Usman Hafeez",
+    seoTitle: "SnookerApp: Snooker Scoring and Club App | Usman Hafeez",
     description:
       "Why snooker clubs in Pakistan need software, and how SnookerApp scores every shot by the rules, runs tables, members and tournaments, and keeps results fair.",
     published: "2026-12-14",
-    related: ["mcp-server-ai-assistant-fleet-data", "multi-tenant-saas-aws-eks"],
+    updated: "2026-12-16",
+    related: ["snooker-rules-engine-server-and-app", "snooker-ball-physics-javascript"],
     keywords: [
       "snooker scoring app",
       "snooker club management software",
@@ -50,7 +176,7 @@ export const posts: Post[] = [
   {
     slug: "webmcp-make-website-agent-ready",
     title: "WebMCP: How to Make Your Website Usable by AI Agents",
-    seoTitle: "WebMCP Tutorial: Make Your Website Agent-Ready | Usman Hafeez",
+    seoTitle: "WebMCP Tutorial: Make Your Site Agent-Ready | Usman Hafeez",
     description:
       "A practical WebMCP guide: the declarative form API, registerTool with document.modelContext, a Next.js hook, security rules and how to test tools in Chrome.",
     published: "2026-12-06",
@@ -69,9 +195,9 @@ export const posts: Post[] = [
   {
     slug: "kubernetes-1-38-upgrade-checklist",
     title: "Kubernetes 1.38 Upgrade Checklist: What to Check Before You Upgrade",
-    seoTitle: "Kubernetes 1.38 Upgrade Checklist and Breaking Changes | Usman Hafeez",
+    seoTitle: "Kubernetes 1.38 Upgrade Checklist | Usman Hafeez",
     description:
-      "Kubernetes 1.38 breaking changes explained: the kubelet cgroup driver change, containerd 2.x, cgroup v2, LimitedSwap, removed kubectl variables, and an upgrade order.",
+      "Kubernetes 1.38 breaking changes: the kubelet cgroup driver change, containerd 2.x, cgroup v2, LimitedSwap, removed kubectl variables and an upgrade order.",
     published: "2026-12-06",
     related: ["multi-tenant-saas-aws-eks", "load-testing-20000-concurrent-users"],
     keywords: [
@@ -88,7 +214,7 @@ export const posts: Post[] = [
   {
     slug: "local-llm-for-coding-qwen-ollama",
     title: "Choosing a Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder on Ollama",
-    seoTitle: "Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder | Usman Hafeez",
+    seoTitle: "Local LLM for Coding: Qwen2.5 vs Qwen3-Coder | Usman Hafeez",
     description:
       "Real Ollama benchmarks for Qwen2.5-Coder 7B on a MacBook Air, how Qwen3-Coder 30B compares on a GPU, how to measure speed yourself and which model to pick.",
     published: "2026-12-04",
@@ -328,3 +454,6 @@ export const posts: Post[] = [
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
 }
+
+/** The date an article last changed: its update date, or else its publish date. */
+export const modifiedDate = (post: Post) => post.updated ?? post.published;

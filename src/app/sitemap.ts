@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/data/posts";
+import { modifiedDate, posts } from "@/data/posts";
 import { profile, SITE_UPDATED } from "@/data/profile";
 
 // Landing pages that each target a distinct intent (no overlap with "/").
@@ -10,7 +10,7 @@ const landingPages = [
 ];
 
 const latestPost = posts
-  .map((post) => post.published)
+  .map(modifiedDate)
   .sort()
   .at(-1);
 
@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...posts.map((post) => ({
       url: `${profile.siteUrl}/blog/${post.slug}`,
-      lastModified: new Date(`${post.published}T00:00:00Z`),
+      lastModified: new Date(`${modifiedDate(post)}T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

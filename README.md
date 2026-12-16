@@ -9,7 +9,7 @@ Personal website of Usman Hafeez, System Architect and Full-Stack Tech Lead base
 - **Portfolio:** summary, skills, experience, projects, certifications and contact details on a single fast page.
 - **Engineering blog:** long-form technical articles on SaaS architecture, AWS and Kubernetes, AI agents, local LLMs, Next.js and DevOps, written in Markdown.
 - **Landing pages:** `/saas-system-architect`, `/agentic-ai-architect` and `/full-stack-developer-faisalabad`, each aimed at one search intent so they do not compete with the homepage, which targets the name.
-- **SEO built in:** per-page metadata, JSON-LD structured data, generated Open Graph and Twitter images, an XML sitemap, robots.txt, a web manifest and IndexNow submission.
+- **SEO built in:** per-page metadata, JSON-LD structured data (Person, WebSite, Blog, BlogPosting and breadcrumbs), generated Open Graph and Twitter images, an XML sitemap, robots.txt, an RSS feed at `/feed.xml`, an `llms.txt` guide for AI assistants, anchor ids on article headings, a web manifest and IndexNow submission.
 
 ## Tech stack
 
@@ -52,10 +52,10 @@ Open http://localhost:3000.
 **Add an article:**
 
 1. Write the article as `content/blog/<slug>.md`, starting with a `# Title` heading.
-2. Add an entry at the top of the `posts` array in `src/data/posts.ts` with the same `slug`, a title, an SEO title under 60 characters, a description under 160 characters, the publish date, keywords and up to two related posts.
+2. Add an entry at the top of the `posts` array in `src/data/posts.ts` with the same `slug`, a title, an SEO title under 60 characters, a description under 160 characters, the publish date, an optional `section`, keywords and up to two related posts. When you later change an article in a meaningful way, set its `updated` date: it feeds the sitemap, `dateModified` and the "Updated" line on the page.
 3. Put any images in `public/blog/` and reference them as `/blog/<file>`.
 
-The blog index, homepage article list, sitemap and Open Graph image update automatically.
+The blog index, homepage article list, sitemap, RSS feed, `llms.txt` and Open Graph image update automatically.
 
 ## Environment variables
 

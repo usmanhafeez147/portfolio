@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
-import { getPost, posts } from "@/data/posts";
+import { JsonLd } from "@/components/JsonLd";
+import { getPost, modifiedDate, posts } from "@/data/posts";
 import { profile } from "@/data/profile";
 import { getPostHtml } from "@/lib/posts";
+import { personRef } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,15 +23,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: post.seoTitle },
     description: post.description,
     keywords: post.keywords,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      types: { "application/rss+xml": "/feed.xml" },
+    },
     authors: [{ name: profile.name, url: profile.siteUrl }],
     openGraph: {
       type: "article",
       url,
       title: post.title,
       description: post.description,
+      siteName: `${profile.name} Portfolio`,
       publishedTime: post.published,
-      authors: [profile.name],
+      modifiedTime: modifiedDate(post),
+      authors: [profile.siteUrl],
+      section: post.section,
+      tags: post.keywords,
     },
     twitter: {
       card: "summary_large_image",
@@ -59,35 +68,60 @@ export default async function BlogPost({ params }: Props) {
     .map((s) => getPost(s))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
+  const modified = modifiedDate(post);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.published,
-    dateModified: post.published,
-    url,
-    mainEntityOfPage: url,
-    image: `${url}/opengraph-image`,
-    keywords: post.keywords.join(", "),
-    inLanguage: "en",
-    author: {
-      "@type": "Person",
-      "@id": `${profile.siteUrl}/#person`,
-      name: profile.name,
-      url: profile.siteUrl,
-    },
-    publisher: { "@id": `${profile.siteUrl}/#person` },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.published,
+        dateModified: modified,
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        image: {
+          "@type": "ImageObject",
+          url: `${url}/opengraph-image`,
+          width: 1200,
+          height: 630,
+        },
+        keywords: post.keywords,
+        ...(post.section ? { articleSection: post.section } : {}),
+        inLanguage: "en",
+        isPartOf: { "@type": "Blog", "@id": `${profile.siteUrl}/blog#blog` },
+        author: { ...personRef, name: profile.name, url: profile.siteUrl },
+        publisher: personRef,
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: profile.name,
+            item: `${profile.siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${profile.siteUrl}/blog`,
+          },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
   };
 
   return (
     <>
       <Header />
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-6 sm:py-20">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
         <Link href="/blog" className="text-sm text-muted hover:text-accent">
           ← All articles
         </Link>
@@ -99,6 +133,12 @@ export default async function BlogPost({ params }: Props) {
             <p className="mt-4 text-sm text-muted">
               By {profile.name} ·{" "}
               <time dateTime={post.published}>{formatDate(post.published)}</time>
+              {modified !== post.published && (
+                <>
+                  {" "}· Updated{" "}
+                  <time dateTime={modified}>{formatDate(modified)}</time>
+                </>
+              )}
             </p>
           </header>
           <div

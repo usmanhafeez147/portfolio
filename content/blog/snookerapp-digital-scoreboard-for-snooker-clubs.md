@@ -58,6 +58,14 @@ Some questions are product decisions rather than engineering ones, and they rema
 
 The roadmap after the first version includes advanced player ratings, coaching, matchmaking, league management, multi-branch clubs, deeper analytics, and sponsorship and promotion tools for clubs. The architecture leaves room for each of them without touching the scoring core.
 
+## How it is built: deeper dives
+
+SnookerApp has since been renamed Snooker Nova, and it now includes a 3D practice table where players can practise alone, play the computer or play a friend online. I have written up the engineering behind it in three follow-up articles:
+
+- [Writing snooker ball physics from scratch in JavaScript](/blog/snooker-ball-physics-javascript): sliding and rolling, screw and side, cushions and pocket jaws.
+- [One snooker rules engine for the server and the app](/blog/snooker-rules-engine-server-and-app): the pure-function engine that scores every frame, and scoring offline with undo.
+- [A snooker computer opponent and online frames without a game server](/blog/snooker-ai-opponent-online-multiplayer): how the computer chooses pots, position and safety, and how two phones share a frame.
+
 ## Closing thoughts
 
 Snooker in Pakistan has the talent and the passion; what it lacks is infrastructure at club level. SnookerApp gives players a fair and permanent record of every frame they play, and gives clubs the tools to run tables, members, tournaments and revenue without paper. Building it has been an exercise in keeping one rule above all others: the score must be right, every time, for everyone at the table.

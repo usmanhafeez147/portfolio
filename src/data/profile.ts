@@ -1,5 +1,5 @@
 /** Bump when homepage or landing-page content changes; feeds the sitemap and ProfilePage. */
-export const SITE_UPDATED = "2026-12-07";
+export const SITE_UPDATED = "2026-12-16";
 
 export const profile = {
   name: "Usman Hafeez",

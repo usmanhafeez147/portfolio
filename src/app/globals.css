@@ -102,6 +102,11 @@ body::before {
 .article-body ul {
   margin-top: 1.25rem;
 }
+.article-body h2[id],
+.article-body h3[id] {
+  /* keep a linked heading clear of the sticky header */
+  scroll-margin-top: 5rem;
+}
 .article-body h2 {
   margin-top: 3rem;
   font-size: 1.5rem;

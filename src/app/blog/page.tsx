@@ -1,13 +1,69 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/Header";
-import { posts } from "@/data/posts";
+import { JsonLd } from "@/components/JsonLd";
+import { modifiedDate, posts } from "@/data/posts";
 import { profile } from "@/data/profile";
+import { ids, personRef } from "@/lib/schema";
+
+const title = "Engineering Blog on SaaS, AWS and AI | Usman Hafeez";
+const description = `Articles by ${profile.name} on multi-tenant SaaS, AWS and Kubernetes, AI agents and MCP, AI search visibility and game physics.`;
+const blogUrl = `${profile.siteUrl}/blog`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Engineering Blog on SaaS, AWS and AI | Usman Hafeez" },
-  description: `Articles by ${profile.name} on multi-tenant SaaS architecture, AWS and Kubernetes, real-time systems, IoT backends and AI agents with MCP.`,
-  alternates: { canonical: "/blog" },
+  title: { absolute: title },
+  description,
+  alternates: {
+    canonical: "/blog",
+    types: { "application/rss+xml": "/feed.xml" },
+  },
+  // Set here so /blog does not inherit the homepage's og:url and title.
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title,
+    description,
+    siteName: `${profile.name} Portfolio`,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Blog",
+      "@id": `${blogUrl}#blog`,
+      url: blogUrl,
+      name: `${profile.name} Engineering Blog`,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": ids.website },
+      author: personRef,
+      publisher: personRef,
+      blogPost: posts.map((post) => ({
+        "@type": "BlogPosting",
+        "@id": `${blogUrl}/${post.slug}#article`,
+        headline: post.title,
+        url: `${blogUrl}/${post.slug}`,
+        datePublished: post.published,
+        dateModified: modifiedDate(post),
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: profile.name,
+          item: `${profile.siteUrl}/`,
+        },
+        { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
+      ],
+    },
+  ],
 };
 
 function formatDate(date: string) {
@@ -24,6 +80,7 @@ export default function BlogIndex() {
     <>
       <Header />
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-6 sm:py-20">
+        <JsonLd data={jsonLd} />
         <p className="text-sm font-medium uppercase tracking-widest text-accent">
           Blog
         </p>
@@ -40,10 +97,15 @@ export default function BlogIndex() {
           <p>
             The articles come from real projects: multi-tenant SaaS platforms
             on AWS EKS and Kubernetes, real-time tracking with Node.js,
-            Socket.IO and Redis, device backends with NestJS and MQTT, and AI
-            assistants that work with live data through MCP servers. Each one
-            explains the architecture decisions, the problems we ran into and
-            what I would do differently, in plain language rather than code.
+            Socket.IO and Redis, device backends with NestJS and MQTT, AI
+            assistants that work with live data through MCP servers, AI search
+            visibility tracking, and a snooker game with hand-written ball
+            physics. Each one explains the architecture decisions, the problems
+            we ran into and what I would do differently. Subscribe through the{" "}
+            <Link href="/feed.xml" className="text-accent hover:underline">
+              RSS feed
+            </Link>
+            .
           </p>
         </div>
         <ul className="mt-10 space-y-6">
