@@ -1,5 +1,5 @@
 /** Bump when homepage or landing-page content changes; feeds the sitemap and ProfilePage. */
-export const SITE_UPDATED = "2026-12-16";
+export const SITE_UPDATED = "2026-12-30";
 
 export const profile = {
   name: "Usman Hafeez",
@@ -166,6 +166,13 @@ export const experience = [
 ];
 
 export const projects = [
+  {
+    name: "Snooker Nova",
+    blurb:
+      "A snooker and pool platform by Websters Tech: a 3D table with its own ball physics for snooker, 8-ball and 9-ball, live online frames, a scoring app for real tables, and a portal for clubs with bookings, members and tournaments. Free to play in the browser.",
+    tags: ["React Native", "Next.js", "Node.js", "Three.js", "Socket.IO", "MongoDB"],
+    url: "https://snooker.thewebsters.tech/",
+  },
   {
     name: "Fleet and Passenger Transport Platform",
     blurb:

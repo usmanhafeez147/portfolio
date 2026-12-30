@@ -226,7 +226,7 @@ export default function Home() {
           </ol>
         </Section>
 
-        <Section id="projects" eyebrow="Projects" title="SaaS, IoT and AI projects">
+        <Section id="projects" eyebrow="Projects" title="SaaS, game, IoT and AI projects">
           <div className="grid gap-6 sm:grid-cols-2">
             {projects.map((p) => (
               <article
