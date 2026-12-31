@@ -213,11 +213,12 @@ export const posts: Post[] = [
   },
   {
     slug: "local-llm-for-coding-qwen-ollama",
-    title: "Choosing a Local LLM for Coding: Qwen2.5-Coder vs Qwen3-Coder on Ollama",
-    seoTitle: "Local LLM for Coding: Qwen2.5 vs Qwen3-Coder | Usman Hafeez",
+    title: "Which Local LLM for Coding on 8, 16 or 32 GB of RAM? Qwen2.5-Coder vs Qwen3-Coder on Ollama",
+    seoTitle: "Local LLM for Coding on 8, 16 or 32 GB RAM | Usman Hafeez",
     description:
-      "Real Ollama benchmarks for Qwen2.5-Coder 7B on a MacBook Air, how Qwen3-Coder 30B compares on a GPU, how to measure speed yourself and which model to pick.",
+      "Which Qwen coding model to run in Ollama on 8, 16 or 32 GB of RAM, with speeds measured on a 16 GB MacBook Air and the setup mistakes that slow models down.",
     published: "2026-12-04",
+    updated: "2026-12-31",
     related: ["guardrails-for-ai-coding-agents", "langgraph-agents-in-production"],
     keywords: [
       "local LLM for coding",
@@ -228,6 +229,8 @@ export const posts: Post[] = [
       "tokens per second",
       "n8n AI agent",
       "Apple Silicon LLM",
+      "local LLM 8GB RAM",
+      "local LLM 16GB RAM",
     ],
   },
   {

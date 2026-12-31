@@ -198,3 +198,7 @@ body::before {
 .article-body th {
   font-weight: 600;
 }
+/* a name or command in a table stays in one piece: on a phone the table scrolls sideways instead */
+.article-body td code {
+  white-space: nowrap;
+}
