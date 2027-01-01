@@ -107,7 +107,3 @@ First, I would not build on the community ingress-nginx controller. Kubernetes r
 Second, I would put the hostname on every log line and metric from day one. We added it later, and the weeks before that were the hardest to debug.
 
 The part I would keep exactly the same is the core decision. Treat a customer website as data, keep one well-tested renderer, and put your effort into routing, caching and safe deploys. That is what lets a small team run 100+ websites without the platform growing a new problem with every new customer.
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain and LangGraph. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

@@ -59,7 +59,3 @@ I would keep the single API serving every client, server-side room authorization
 What I would do earlier is treat offline drivers and stale positions as a core feature from the first version. We added that after the first weeks in the field, and it changed how much operators trusted the map. The same lesson applies to hardware trackers, which I cover in [building reliable IoT messaging with NestJS and MQTT](/blog/reliable-iot-messaging-nestjs-mqtt).
 
 Live tracking looks like a map with a moving dot. Most of the real work is making sure the right people see the right dot, that the dot is believable, and that it keeps working when the network does not.
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and real-time systems with Node.js, Socket.IO and Redis. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

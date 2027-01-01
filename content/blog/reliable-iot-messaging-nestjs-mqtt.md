@@ -67,7 +67,3 @@ We track the last time each device was heard from and flag devices that have bee
 Design topics carefully, because they are your API. Give every device its own identity through a real provisioning flow. Choose delivery guarantees per message type. Assume every important message can arrive twice and out of order, and make processing idempotent. Use transactions only where partial writes would hurt. And watch for devices that go quiet.
 
 None of these ideas are new, but skipping any one of them shows up later as data that is slightly wrong in ways that are very hard to trace.
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms, IoT backends and AI agent features with Node.js, NestJS, AWS and Kubernetes. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-label="Lag compensation: the server rewinds to what the shooter saw" font-family="system-ui, -apple-system, Segoe UI, sans-serif"><defs><marker id="ma3b1c6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3b1c6"/></marker><marker id="m5eead4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker><marker id="mfbbf24" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker><marker id="mf87171" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker><marker id="m7dd3fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7dd3fc"/></marker></defs><rect width="720" height="300" rx="14" fill="#0d1424"/><text x="24" y="36" font-size="18" fill="#f1f5f9" text-anchor="start" font-weight="600">Lag compensation: the server rewinds to what the shooter saw</text>
+<path d="M40 170L690 170" fill="none" stroke="#334155" stroke-width="2"/>
+<text x="690" y="200" font-size="13" fill="#a3b1c6" text-anchor="end" font-weight="400">server time</text>
+<circle cx="70" cy="170" r="5" fill="#64748b"/>
+<circle cx="120" cy="170" r="5" fill="#64748b"/>
+<circle cx="170" cy="170" r="5" fill="#64748b"/>
+<circle cx="220" cy="170" r="5" fill="#64748b"/>
+<circle cx="270" cy="170" r="9" fill="#fbbf24"/>
+<circle cx="320" cy="170" r="5" fill="#64748b"/>
+<circle cx="370" cy="170" r="5" fill="#64748b"/>
+<circle cx="420" cy="170" r="5" fill="#64748b"/>
+<circle cx="470" cy="170" r="5" fill="#64748b"/>
+<circle cx="520" cy="170" r="5" fill="#64748b"/>
+<circle cx="570" cy="170" r="9" fill="#5eead4"/>
+<text x="570" y="108" font-size="15" fill="#5eead4" text-anchor="middle" font-weight="600">Shot arrives</text>
+<text x="570" y="128" font-size="13" fill="#a3b1c6" text-anchor="middle" font-weight="400">target is here now</text>
+<path d="M570 136L570 157" fill="none" stroke="#5eead4" stroke-width="1.5" marker-end="url(#m5eead4)"/>
+<text x="270" y="108" font-size="15" fill="#fbbf24" text-anchor="middle" font-weight="600">Checked here</text>
+<text x="270" y="128" font-size="13" fill="#a3b1c6" text-anchor="middle" font-weight="400">where the shooter saw it</text>
+<path d="M270 136L270 157" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#mfbbf24)"/>
+<path d="M566 222L424 222" fill="none" stroke="#7dd3fc" stroke-width="2" marker-end="url(#m7dd3fc)"/>
+<path d="M420 222L274 222" fill="none" stroke="#fbbf24" stroke-width="2" marker-end="url(#mfbbf24)"/>
+<text x="495" y="246" font-size="14" fill="#7dd3fc" text-anchor="middle" font-weight="400">one-way latency</text>
+<text x="345" y="246" font-size="14" fill="#fbbf24" text-anchor="middle" font-weight="400">interpolation delay</text>
+<text x="40" y="278" font-size="13" fill="#a3b1c6" text-anchor="start" font-weight="400">Grey points: saved positions of the target</text></svg>

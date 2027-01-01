@@ -95,7 +95,3 @@ The camera code produces the view and projection matrices that three.js renders 
 - **Determinism is a feature.** It gave me previews, a computer opponent, replays and online play almost for free.
 
 Snooker Nova is live at [snooker.thewebsters.tech](https://snooker.thewebsters.tech). The rules side of the practice table, how a shot becomes a score or a foul, is in [one snooker rules engine for the server and the app](/blog/snooker-rules-engine-server-and-app).
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

@@ -77,7 +77,3 @@ The dashboard aggregates answers over a period, with a MongoDB `$facet` pipeline
 - **Measure place, not just presence.** Being named fifth in a list of five is different from being the first recommendation.
 
 AI answers change from day to day and differ between runs, so these numbers are trends, not rankings. That is why Brand Radar asks the same questions repeatedly and reports rates over time instead of a single snapshot. If you are working on being found by AI agents as well as by people, see my guide to [making a website agent-ready with WebMCP](/blog/webmcp-make-website-agent-ready).
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

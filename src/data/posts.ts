@@ -15,6 +15,66 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-online-multiplayer-games-stay-in-sync",
+    title: "How Online Multiplayer Games Stay in Sync",
+    seoTitle: "Multiplayer Netcode Explained, with Diagrams | Usman Hafeez",
+    description:
+      "Client-side prediction, reconciliation, interpolation, lag compensation, lockstep and rollback explained with diagrams and code, and how to choose between them.",
+    published: "2027-01-01",
+    section: "Game development",
+    related: ["turn-based-multiplayer-lost-messages-smooth-aim", "how-game-streaming-works"],
+    keywords: [
+      "multiplayer netcode",
+      "client-side prediction",
+      "server reconciliation",
+      "entity interpolation",
+      "lag compensation",
+      "rollback netcode",
+      "deterministic lockstep",
+      "WebSocket vs WebRTC vs WebTransport",
+    ],
+  },
+  {
+    slug: "turn-based-multiplayer-lost-messages-smooth-aim",
+    title: "Idempotent Moves and Smooth Aiming in a Turn-Based Multiplayer Game",
+    seoTitle: "Turn-Based Multiplayer: Idempotent Moves | Usman Hafeez",
+    description:
+      "How an online snooker game makes a move count exactly once over a failing connection, and draws the opponent's aim evenly at 60 and 120 Hz. Design, code and fault tests.",
+    published: "2027-01-01",
+    section: "Game development",
+    related: ["how-online-multiplayer-games-stay-in-sync", "snooker-ai-opponent-online-multiplayer"],
+    keywords: [
+      "turn-based multiplayer",
+      "idempotency key",
+      "exactly-once processing",
+      "optimistic concurrency",
+      "Socket.IO retry",
+      "interpolation",
+      "Node.js game server",
+      "Snooker Nova",
+    ],
+  },
+  {
+    slug: "how-game-streaming-works",
+    title: "How Game Streaming Works: Cloud Gaming, Live Broadcasts and Event Streams",
+    seoTitle: "How Game Streaming Works, with Diagrams | Usman Hafeez",
+    description:
+      "Cloud gaming, live broadcasts and in-game spectating compared: where the delay comes from, what each viewer costs, and why sending events can need 1,500 times less data than video.",
+    published: "2027-01-01",
+    section: "Game development",
+    related: ["how-online-multiplayer-games-stay-in-sync", "turn-based-multiplayer-lost-messages-smooth-aim"],
+    keywords: [
+      "game streaming",
+      "cloud gaming latency",
+      "low-latency HLS",
+      "WebRTC vs HLS",
+      "spectator mode",
+      "event streaming",
+      "live streaming architecture",
+      "game replays",
+    ],
+  },
+  {
     slug: "snooker-ball-physics-javascript",
     title: "Writing Snooker Ball Physics from Scratch in JavaScript",
     seoTitle: "Snooker Physics in JavaScript from Scratch | Usman Hafeez",

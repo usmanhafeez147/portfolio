@@ -65,7 +65,3 @@ And it gave us quality data: when an operator said the assistant gave a wrong an
 Design tools around real questions, keep them small, and spend real time on their descriptions. Put tenant and role checks in the server, never in the prompt, and reuse the checks your API already has. Start read-only. Log everything.
 
 Most of the work in a good MCP server is not AI work at all. It is ordinary backend engineering: clear interfaces, strict authorization and fast queries. The model is only as useful, and only as safe, as the tools you give it.
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

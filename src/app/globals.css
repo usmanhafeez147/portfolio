@@ -181,6 +181,16 @@ body::before {
   width: 100%;
   height: auto;
 }
+/* on a phone a diagram keeps a readable size and scrolls sideways, as a table does */
+@media (max-width: 40rem) {
+  .article-body p:has(> img) {
+    overflow-x: auto;
+  }
+  .article-body img {
+    width: 38rem;
+    max-width: none;
+  }
+}
 .article-body table {
   display: block;
   margin-top: 1.25rem;

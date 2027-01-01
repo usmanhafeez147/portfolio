@@ -86,7 +86,3 @@ Redo mirrors it, and a new shot clears the local redo list, just as it clears th
 - **Copy plus a test can beat a shared package.** For one stable file used in two runtimes, an identical copy guarded by a test is simpler than a build pipeline and just as safe.
 
 The next part of the practice game, a computer opponent and online play between friends, is in [a snooker computer opponent and online frames without a game server](/blog/snooker-ai-opponent-online-multiplayer).
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

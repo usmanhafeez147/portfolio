@@ -75,7 +75,3 @@ Provider errors are translated for the right audience. An admin problem such as 
 - **Keep secondary data optional.** A slow or failing extra call should not take the main answer down with it.
 
 This is the same feature set that sits next to Brand Radar, which [tracks how ChatGPT, Gemini, Claude and Perplexity talk about a brand](/blog/track-brand-visibility-chatgpt-gemini-claude-perplexity). For more on running multi-tenant platforms at scale, see [how we serve 100+ client websites from one multi-tenant SaaS on AWS EKS](/blog/multi-tenant-saas-aws-eks).
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

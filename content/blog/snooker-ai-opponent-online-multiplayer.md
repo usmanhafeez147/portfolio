@@ -77,7 +77,3 @@ A frame that does not hold together is refused. In a friendly game between two p
 - **Validate peer data like user input.** Anything that comes from another device is checked before it is used.
 
 Snooker Nova is live at [snooker.thewebsters.tech](https://snooker.thewebsters.tech). If you build multi-tenant backends, [live GPS tracking with Socket.IO and Redis](/blog/live-gps-tracking-socket-io-redis) covers the real-time side at a larger scale.
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*

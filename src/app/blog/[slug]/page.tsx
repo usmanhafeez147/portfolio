@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AuthorCard } from "@/components/AuthorCard";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { getPost, modifiedDate, posts } from "@/data/posts";
@@ -131,7 +132,11 @@ export default async function BlogPost({ params }: Props) {
               {post.title}
             </h1>
             <p className="mt-4 text-sm text-muted">
-              By {profile.name} ·{" "}
+              By{" "}
+              <a href="#author" className="hover:text-accent">
+                {profile.name}
+              </a>{" "}
+              ·{" "}
               <time dateTime={post.published}>{formatDate(post.published)}</time>
               {modified !== post.published && (
                 <>
@@ -146,6 +151,7 @@ export default async function BlogPost({ params }: Props) {
             dangerouslySetInnerHTML={{ __html: html }}
           />
         </article>
+        <AuthorCard section={post.section} />
         {related.length > 0 && (
           <aside
             aria-labelledby="related-heading"

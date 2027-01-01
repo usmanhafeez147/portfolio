@@ -73,7 +73,3 @@ Every tool call is logged with the team, the key and whether it succeeded, and t
 - **Cap and scrub output.** Limit how much one call can return, and never let a secret leave in a tool result.
 
 The same platform includes [Brand Radar, which tracks how AI assistants talk about a brand](/blog/track-brand-visibility-chatgpt-gemini-claude-perplexity). If you are running several AI agents on your own codebase, my notes on [guardrails for AI coding agents](/blog/guardrails-for-ai-coding-agents) cover the same mindset from the developer side.
-
----
-
-*I'm Usman Hafeez, a System Architect and Full-Stack Tech Lead. I build multi-tenant SaaS platforms on AWS and Kubernetes, and AI agent features with LangChain, LangGraph and MCP. More of my work is at [usmanhafeez147.vercel.app](https://usmanhafeez147.vercel.app).*
