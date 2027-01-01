@@ -39,7 +39,7 @@ export const posts: Post[] = [
     title: "Idempotent Moves and Smooth Aiming in a Turn-Based Multiplayer Game",
     seoTitle: "Turn-Based Multiplayer: Idempotent Moves | Usman Hafeez",
     description:
-      "How an online snooker game makes a move count exactly once over a failing connection, and draws the opponent's aim evenly at 60 and 120 Hz. Design, code and fault tests.",
+      "How an online snooker game makes a move count exactly once over a failing connection, and draws the opponent's aim evenly at 60 and 120 Hz. With fault tests.",
     published: "2027-01-01",
     section: "Game development",
     related: ["how-online-multiplayer-games-stay-in-sync", "snooker-ai-opponent-online-multiplayer"],
@@ -59,7 +59,7 @@ export const posts: Post[] = [
     title: "How Game Streaming Works: Cloud Gaming, Live Broadcasts and Event Streams",
     seoTitle: "How Game Streaming Works, with Diagrams | Usman Hafeez",
     description:
-      "Cloud gaming, live broadcasts and in-game spectating compared: where the delay comes from, what each viewer costs, and why sending events can need 1,500 times less data than video.",
+      "Cloud gaming, live broadcasts and in-game spectating compared: where the delay comes from, what each viewer costs, and why events can need far less data.",
     published: "2027-01-01",
     section: "Game development",
     related: ["how-online-multiplayer-games-stay-in-sync", "turn-based-multiplayer-lost-messages-smooth-aim"],
@@ -81,6 +81,7 @@ export const posts: Post[] = [
     description:
       "How I wrote snooker ball physics in JavaScript for a mobile game: sliding and rolling, screw and side, cushion impacts, pocket jaws and a deterministic step.",
     published: "2026-12-16",
+    updated: "2027-01-01",
     section: "Game development",
     related: ["snooker-rules-engine-server-and-app", "snooker-ai-opponent-online-multiplayer"],
     keywords: [

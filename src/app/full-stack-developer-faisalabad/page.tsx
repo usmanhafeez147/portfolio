@@ -9,7 +9,7 @@ import { personRef } from "@/lib/schema";
 
 const path = "/full-stack-developer-faisalabad";
 const url = `${profile.siteUrl}${path}`;
-const title = "Full-Stack Developer and System Architect in Faisalabad";
+const title = "Full-Stack Developer and Architect in Faisalabad";
 const description =
   "Hire Usman Hafeez, a full-stack developer and system architect in Faisalabad with 9+ years in web apps, Next.js, Node.js, Python, AWS and AI. Remote or local.";
 

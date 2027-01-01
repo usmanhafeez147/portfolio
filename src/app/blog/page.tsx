@@ -25,8 +25,9 @@ export const metadata: Metadata = {
     description,
     siteName: `${profile.name} Portfolio`,
     locale: "en_US",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
 };
 
 const jsonLd = {

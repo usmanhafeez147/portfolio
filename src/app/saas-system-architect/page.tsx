@@ -5,7 +5,7 @@ import { servicePageGraph } from "@/lib/schema";
 
 const path = "/saas-system-architect";
 const name = "SaaS System Architect";
-const title = "SaaS System Architect: Multi-Tenant, AWS EKS, Kubernetes";
+const title = "SaaS System Architect: Multi-Tenant on AWS EKS";
 const description =
   "Usman Hafeez architects multi-tenant SaaS on AWS EKS and Kubernetes: tenant isolation, CI/CD, load testing and 20 to 40% cloud cost reductions.";
 
