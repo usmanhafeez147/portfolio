@@ -1,56 +1,56 @@
 # Kubernetes 1.38 Upgrade Checklist: What to Check Before You Upgrade
 
-Kubernetes 1.38 is planned for Wednesday, 16 December 2026. Most releases are safe to roll through after reading the changelog for ten minutes. This one is different. It has a kubelet change that can stop a node from joining the cluster at all, a swap change that can quietly take memory headroom away from some Pods, and two kubectl removals that will break old scripts without any error message.
+Kubernetes 1.38 was released on 16 December 2026. Most releases are safe to roll through after reading the changelog for ten minutes. This one needs a little longer. It has a swap change that can quietly take memory headroom away from some Pods, two kubectl removals that break old scripts without any error message, and several notes marked "action required" that can stop a component from starting.
 
-I run multi-tenant workloads on AWS EKS, so I went through the release team's preview and turned it into the checklist I will follow on my own clusters. Everything below is based on the pre-release information, so confirm it against the final release notes on release day.
+I run multi-tenant workloads on AWS EKS, and I first wrote this checklist from the release team's preview.
+
+**Updated on 2 January 2027:** I went back over this list with the final [1.38 changelog](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md) and the 1.38.0 source code. The biggest change in the preview did not ship: the kubelet still accepts `cgroupDriver` and still falls back to it on older container runtimes. The project now plans to remove that fallback in 1.39. Section 1 is rewritten, and section 7 is new.
 
 ## The short version
 
-If you only have five minutes, check these four things on every node group before upgrading:
+If you only have five minutes, check these four things before upgrading:
 
-1. Your container runtime supports the CRI `RuntimeConfig` call (containerd 2.x, or a CRI-O build that supports it).
-2. No kubelet config file still sets `cgroupDriver`.
+1. Any workload that relies on swap still gets swap under the new pod-level rules.
+2. No component still sets a feature gate that 1.38 removed or locked.
 3. Your nodes run cgroup v2.
-4. Any workload that relies on swap still gets swap under the new pod-level rules.
+4. Your container runtime supports the CRI `RuntimeConfig` call (containerd 2.x, or a CRI-O build that supports it). 1.38 still runs without it, but 1.39 is planned not to.
 
 The rest of this post explains each one and gives the commands to check it.
 
-## 1. The kubelet now asks the runtime for the cgroup driver
+## 1. The cgroup driver fallback has one more release
 
-This is the change that can take nodes down.
+The kubelet and the container runtime must use the same cgroup driver. If the two disagree, you get strange resource accounting problems that are hard to trace. For years you kept them in sync by hand, usually with `cgroupDriver: systemd` in the kubelet config file.
 
-Until now you told the kubelet which cgroup driver to use, usually with `cgroupDriver: systemd` in the kubelet config file, and you had to keep that in sync with the setting in containerd or CRI-O. If the two disagreed, you got strange resource accounting problems that were hard to trace.
+Current kubelets ask the container runtime instead, through the CRI `RuntimeConfig` RPC, and use whatever driver the runtime reports. If the runtime is too old to answer that call, the kubelet falls back to the `cgroupDriver` value in its own config.
 
-In 1.38 the kubelet stops trusting its own config for this. It asks the container runtime through the CRI `RuntimeConfig` RPC and uses whatever driver the runtime reports. That removes the mismatch problem for good, but it brings two new rules:
+The [preview of 1.38](https://kubernetes.io/blog/2026/11/23/kubernetes-v1-38-sneak-peek/) said this fallback would be switched off and the field rejected. That was postponed before the release. In 1.38.0:
 
-- **The runtime must be running before the kubelet starts.** If the kubelet cannot get the driver after retrying, it exits before the node registers. You will see a node stuck in `NotReady` or missing from `kubectl get nodes` entirely.
-- **The `cgroupDriver` field is deprecated and rejected by default.** If your kubelet config still has it, the kubelet refuses the config unless you turn on the temporary `LegacyCgroupDriverFallback` feature gate.
+- **The `cgroupDriver` field still works.** You do not have to remove it before upgrading, and the `LegacyCgroupDriverFallback` feature gate from the preview does not exist.
+- **Old runtimes still work.** The kubelet logs that the runtime should be updated, and its metric for runtimes that are losing support now names 1.39.0 as the release where the fallback is planned to go.
+- **kubeadm still fills in `cgroupDriver: systemd`** when you leave it empty.
 
-kubeadm users get a related change: kubeadm no longer fills in `cgroupDriver: systemd` for you, and its preflight checks fail if the runtime does not support the RPC.
+One thing applies already: if the runtime supports the call but does not answer after a few tries, the kubelet exits with an error. The runtime has to be running before the kubelet starts.
 
 ### How to check
 
-Run these on one node from each node group or AMI you use:
+Run this on one node from each node group or AMI you use:
 
 ```bash
-# Runtime version. containerd 1.7 and older do not support RuntimeConfig.
+# containerd 1.x does not support RuntimeConfig.
 containerd --version
-
-# Is the old field still in the kubelet config?
-grep -n cgroupDriver /var/lib/kubelet/config.yaml
 ```
 
-If containerd reports 1.x, upgrade the runtime first, in a separate change, before you touch the Kubernetes version. If the `grep` finds a `cgroupDriver` line, remove it once the runtime is on a supported version.
+If it reports 1.x, plan the runtime upgrade now, as a separate change, so that 1.39 is not the release that forces it.
 
 ### How I plan the rollout
 
 I do this in two steps on purpose. First I roll out new nodes with the newer runtime while the control plane is still on the current version, and let them run real traffic for a few days. Only then do I upgrade Kubernetes. If something goes wrong, I know which of the two changes caused it.
 
-The `LegacyCgroupDriverFallback` gate exists to buy time. I would only use it on a node group I cannot fix before the upgrade window, and I would put a date on removing it, because a gate named "legacy fallback" will not survive many more releases.
-
 ### On managed services
 
-On EKS, GKE and AKS you do not edit the kubelet config by hand, but the runtime version still comes from the node image you pick. Custom AMIs, old launch templates and self-managed node groups are where this will bite. Check the runtime version on the actual nodes, not on the documentation page for the image family. Managed providers also usually ship a new minor version some weeks after upstream, so you have some time, but not a reason to skip the check.
+On EKS, GKE and AKS the runtime version comes from the node image you pick. Custom AMIs, old launch templates and self-managed node groups are where an old runtime hides. Check the version on the actual nodes, not on the documentation page for the image family.
+
+Managed providers usually ship a new minor version some weeks after upstream. On 2 January 2027 the newest version in the [EKS version list](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) is 1.37, which reached EKS about five weeks after its upstream release.
 
 ## 2. cgroup v1 is still on its way out
 
@@ -66,7 +66,7 @@ stat -fc %T /sys/fs/cgroup/
 
 ## 3. Swap behaves differently with pod-level resources
 
-Pod-level resources let you set CPU and memory requests and limits for the whole Pod instead of only per container. They are expected to go stable in 1.38, and they come with a swap change.
+Pod-level resources let you set CPU and memory requests and limits for the whole Pod instead of only per container. They are stable in 1.38, and they come with a swap change.
 
 This only affects Linux nodes on cgroup v2 with `swapBehavior: LimitedSwap`. On those nodes, the kubelet now works out a Pod's swap limit from its pod-level memory settings. The important case: if a Pod's pod-level memory request equals its memory limit, that Pod gets no swap at all, for the Pod and every container in it, even if one container's own request is lower than its limit.
 
@@ -97,7 +97,7 @@ If you find them, find out why they were added. If the answer is a proxy, fix th
 
 ### kuberc `name` must become `command`
 
-kuberc is the separate kubectl preferences file for aliases, default flags and a credential plugin allowlist. It is expected to go stable in 1.38 as `kubectl.config.k8s.io/v1`. In the old beta format, an allowlist entry could use `name` as an alias for `command`. The stable format drops `name`.
+kuberc is the separate kubectl preferences file for aliases, default flags and a credential plugin allowlist. It is stable in 1.38 as `kubectl.config.k8s.io/v1`. In the old beta format, an allowlist entry could use `name` as an alias for `command`. The stable format drops `name`, so change it when you move your file to `v1`. The `v1alpha1` format is now deprecated.
 
 ```yaml
 # Before (v1beta1)
@@ -127,28 +127,37 @@ Check which mode you run:
 kubectl -n kube-system get configmap kube-proxy -o yaml | grep 'mode:'
 ```
 
-If it says `ipvs`, you have about a year. Test nftables mode on a non-production cluster first, since rules, performance and debugging tools all change.
+If it says `ipvs`, start now: 1.40 is only two releases away. Test nftables mode on a non-production cluster first, since rules, performance and debugging tools all change.
+
+## 7. Small changes that can stop something from starting
+
+The final changelog opens with a list of notes marked "action required". Many are for people who write scheduler plugins. These are the ones I would check on an ordinary cluster:
+
+- **Removed or locked feature gates.** `PodSchedulingReadiness` is gone from kube-scheduler and related components, and `SeparateTaintEvictionController` is gone from kube-controller-manager. Remove both from any `--feature-gates` setting. `DRADeviceTaints` and `DRADeviceTaintRules` are locked on, so remove any line that sets them to false.
+- **Env files with a comment right after a quote.** The kubelet now rejects entries such as `KEY='value'#comment`, and the container may not start. Put a space before the `#`.
+- **User namespaces.** If you use `hostUsers: false` with a custom ID range for the `kubelet` user in `/etc/subuid` and `/etc/subgid`, check that the range ends below 4294967295. The kubelet refuses to start with one that reaches it.
+- **Large OIDC keys.** An external OIDC issuer that signs with an RSA key larger than 4096 bits stops authenticating.
 
 ## What you get in return
 
-It is not all homework. Three features are expected to go stable in 1.38:
+It is not all homework. Three features went stable in 1.38:
 
 - **kuberc**, so kubectl preferences live in their own file instead of shell aliases.
 - **Pod-level resources**, which make sidecar-heavy Pods much easier to size. You set one budget for the Pod and let the containers share it.
 - **DRA partitionable devices**, where a driver can offer a GPU both whole and as partitions, and the scheduler only places combinations that fit. If you run inference workloads on shared GPUs, this is the one to read about.
 
-There is also a new alpha **EvictionRequest API**. It gives applications a coordinated way to prepare before a Pod is evicted, for example finishing a job or moving data during node maintenance. It still respects PodDisruptionBudgets and does not replace them. It is alpha and behind a feature gate, so it is for test clusters for now.
+There is also the alpha **EvictionRequest API**, which gained its controller in 1.38. It gives applications a coordinated way to prepare before a Pod is evicted, for example finishing a job or moving data during node maintenance. It still respects PodDisruptionBudgets and does not replace them. It is alpha and behind a feature gate, so it is for test clusters for now.
 
 ## My upgrade order
 
 This is the order I will follow:
 
-1. Read the final 1.38 release notes on release day and compare them with this list.
-2. Check runtime versions, `cgroupDriver` lines and cgroup version on every node group.
+1. Read the "Urgent Upgrade Notes" in the changelog and clean up feature gates.
+2. Check the runtime version and cgroup version on every node group.
 3. Upgrade container runtimes and node images first, while still on the current Kubernetes version. Let them run for a few days.
 4. Clean the kubectl environment variables and kuberc files out of CI and scripts.
 5. Check swap settings and webhook configurations.
 6. Upgrade a staging cluster to 1.38, run the full test suite and a load test, and watch node registration closely.
 7. Upgrade production one node group at a time, with surge capacity so a node that fails to register does not cost you capacity.
 
-The main lesson from this release is that the risky part happens below Kubernetes, in the runtime and the node image. Fix that layer first and the version bump itself becomes the boring step it should be.
+The main lesson from this release is that a preview is not a changelog. The change I worried about most was postponed, and several that can stop a component from starting were only in the final notes. The container runtime is still worth fixing first, because 1.39 is planned to need it.

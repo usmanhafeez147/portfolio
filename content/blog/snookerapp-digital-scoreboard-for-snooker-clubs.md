@@ -26,11 +26,11 @@ Every match builds a history. Players see their win rate, highest break, frame t
 
 The social side is built in. Players add friends, send game invites, and can include a guest by name when someone at the table has no account. A live scoreboard can be shared with spectators, and any match can be replayed afterwards. Club members enter tournaments, follow the draw, and watch fixtures and standings update as matches finish.
 
-It also fits how people actually play here. The app runs on Android, iPhone and in the browser, it keeps scoring offline when the club's internet drops, and the interface is available in English, Urdu, Hindi and Turkish.
+It also fits how people actually play here. The app runs on Android and in the browser, it keeps scoring offline when the club's internet drops, and the interface is available in English, Urdu, Hindi and Turkish.
 
 ## What SnookerApp offers clubs
 
-For a club owner, SnookerApp is a back office that runs alongside the tables. The club portal works on the web, and the same functions are available to owners on Android and iPhone. A club can run snooker tables, pool tables or both, and each table carries its own game type and hourly rate.
+For a club owner, SnookerApp is a back office that runs alongside the tables. The club portal runs in the browser, so there is nothing to install. A club can run snooker tables, pool tables or both, and each table carries its own game type and hourly rate.
 
 Table timers start and stop from the portal, so billing comes from recorded time instead of a handwritten note. Players with approved membership can request a table slot, and staff approve or decline the booking. Membership itself works by QR code: a player scans the club's code, and the club approves the request.
 

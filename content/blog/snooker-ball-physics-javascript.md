@@ -85,7 +85,7 @@ Determinism turned out to be worth far more than tidiness. Because `simulateShot
 
 ## Drawing it in 3D on phones and the web
 
-Rendering is separate from physics. The table, cushions, pockets, balls, cue and aim guide are a three.js scene built in the same table millimetres, seen through a set of cameras: overhead, a player's view behind the cue ball, and views that follow the shot. One module serves both the web build, drawing to a canvas, and the Android and iPhone apps through an `expo-gl` context, so there is a single renderer to maintain.
+Rendering is separate from physics. The table, cushions, pockets, balls, cue and aim guide are a three.js scene built in the same table millimetres, seen through a set of cameras: overhead, a player's view behind the cue ball, and views that follow the shot. One module serves both the web build, drawing to a canvas, and the Android app through an `expo-gl` context, so there is a single renderer to maintain.
 
 The camera code produces the view and projection matrices that three.js renders with, and the touch handling uses the same matrices in reverse. So a touch on the screen maps to exactly the table point that was drawn there, which is what makes aiming by dragging feel precise in the player's view.
 

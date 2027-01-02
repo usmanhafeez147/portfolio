@@ -81,7 +81,7 @@ export const posts: Post[] = [
     description:
       "How I wrote snooker ball physics in JavaScript for a mobile game: sliding and rolling, screw and side, cushion impacts, pocket jaws and a deterministic step.",
     published: "2026-12-16",
-    updated: "2027-01-01",
+    updated: "2027-01-02",
     section: "Game development",
     related: ["snooker-rules-engine-server-and-app", "snooker-ai-opponent-online-multiplayer"],
     keywords: [
@@ -203,7 +203,7 @@ export const posts: Post[] = [
     description:
       "Why snooker clubs in Pakistan need software, and how SnookerApp scores every shot by the rules, runs tables, members and tournaments, and keeps results fair.",
     published: "2026-12-14",
-    updated: "2026-12-16",
+    updated: "2027-01-02",
     related: ["snooker-rules-engine-server-and-app", "snooker-ball-physics-javascript"],
     keywords: [
       "snooker scoring app",
@@ -258,15 +258,16 @@ export const posts: Post[] = [
     title: "Kubernetes 1.38 Upgrade Checklist: What to Check Before You Upgrade",
     seoTitle: "Kubernetes 1.38 Upgrade Checklist | Usman Hafeez",
     description:
-      "Kubernetes 1.38 breaking changes: the kubelet cgroup driver change, containerd 2.x, cgroup v2, LimitedSwap, removed kubectl variables and an upgrade order.",
+      "What to check before upgrading to Kubernetes 1.38: LimitedSwap, removed feature gates and kubectl variables, cgroup v2, containerd 2.x and an upgrade order.",
     published: "2026-12-06",
+    updated: "2027-01-02",
     related: ["multi-tenant-saas-aws-eks", "load-testing-20000-concurrent-users"],
     keywords: [
       "Kubernetes 1.38",
       "Kubernetes 1.38 breaking changes",
       "Kubernetes upgrade checklist",
       "kubelet cgroup driver",
-      "LegacyCgroupDriverFallback",
+      "LimitedSwap",
       "containerd 2",
       "cgroup v2",
       "EKS upgrade",
