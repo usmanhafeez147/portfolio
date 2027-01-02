@@ -1,5 +1,7 @@
 # A Snooker Computer Opponent and Online Frames Without a Game Server
 
+**In short:** the computer opponent is a search, not a trained model. It plays candidate shots through the real physics and rules and keeps the best one. Online, the shooter's device runs the shot and sends the result, the server checks the turn and the order of messages, and the other device replays the shot and then adopts the result it was sent.
+
 The practice table in Snooker Nova started as a place to knock balls around alone. Players soon wanted someone to play against: the computer when the club is empty, and a friend at home when it is closed. This article covers both. It explains how the computer opponent picks its shots, from a simple ghost-ball aimer to a player that thinks about position and safety, and how two phones play an online frame when the server never runs any physics.
 
 Both features rest on two earlier pieces: [hand-written ball physics](/blog/snooker-ball-physics-javascript) that always gives the same result for the same shot, and [a pure rules engine](/blog/snooker-rules-engine-server-and-app) that turns what happened on the table into a score or a foul.

@@ -1,5 +1,7 @@
 # An MCP Connector for a SaaS That Proposes but Never Acts
 
+**In short:** let the assistant read and propose, and never give it a tool that sends or launches anything. A person approves each proposal in the dashboard. Store API keys as hashes, scope each key to one team, mark text written by third parties as untrusted, and limit what a single call can return.
+
 Customers increasingly want their AI assistant to work with the tools they already pay for: "Claude, which leads replied this week?" or "draft a three-step campaign for the new audience". The Model Context Protocol (MCP) makes that connection straightforward. The hard part is deciding what an assistant is allowed to do once it is connected.
 
 In the outreach platform I am building, a SaaS that sends LinkedIn invites, emails and social posts on a team's behalf, a careless connector could do real damage. One injected instruction in a lead's message could become a campaign sent to a thousand people. So the connector follows one rule: **it can read and it can propose, but it can never act.** This article explains that design and the guardrails around it. It complements [an earlier article on an MCP server for live fleet data](/blog/mcp-server-ai-assistant-fleet-data), which focused on tenant isolation for read-only queries.

@@ -1,5 +1,7 @@
 # WebMCP: How to Make Your Website Usable by AI Agents
 
+**In short:** WebMCP lets a page tell an AI agent which actions it supports, so the agent does not have to guess from a screenshot. Add a few attributes to an existing HTML form, or register tools in JavaScript. It is still a trial and will change, so add the form attributes now, keep JavaScript tools behind feature detection, and do not depend on it yet.
+
 AI agents already browse websites for people. They search for products, fill in forms and compare prices. The problem is how they do it. Most agents look at a screenshot or the accessibility tree, guess which button does what, click, wait, and look again. It is slow, it breaks every time you change your layout, and when it goes wrong the user blames your site.
 
 WebMCP is the web platform's answer to this. Instead of making the agent guess, your page tells it directly: "here are the actions I support, here is the input each one needs, and here is the function to call." If you have used the Model Context Protocol (MCP) to give an AI assistant access to a backend, the idea will feel familiar. The difference is that WebMCP tools live in the page itself and run in the user's browser, with the user's session.

@@ -1,5 +1,7 @@
 # Analyzing Algorithm Efficiency: Time Complexity, Space Complexity
 
+**In short:** decide what counts as one step and what n means, then write the work as a sum for loops or a recurrence for recursion, and keep the fastest-growing term. Space complexity is the peak memory held at any moment, including the recursion stack. Big O is an upper bound, Omega a lower bound and Theta a tight bound.
+
 ## Introduction
 
 The complexity of any algorithm can be found with one repeatable method: fix a cost model, express the work and memory as functions of the input size, then reduce those functions to their asymptotic growth rate. This article walks through that method end to end, from the formal definitions of the asymptotic notations to recurrences, amortized analysis and worked case studies.

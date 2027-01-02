@@ -1,5 +1,7 @@
 # Tracing AI Agents with OpenTelemetry: What the GenAI Conventions Actually Say in 2026
 
+**In short:** record each agent run as an `invoke_agent` span with model calls and `execute_tool` spans under it. The OpenTelemetry GenAI conventions are still in Development, not stable, so keep attribute names in one place and pin your library versions. Prompts and responses are opt-in because they can contain personal data.
+
 An AI agent is hard to debug from logs alone. One user request can turn into a planning step, three model calls, four tool calls, a handoff to a sub-agent and a retry. When the answer comes back wrong, slow or expensive, you need to see that whole chain, in order, with timings and token counts.
 
 That is a tracing problem, and OpenTelemetry is the obvious tool. OpenTelemetry already traces your HTTP services and databases. Its GenAI semantic conventions extend the same idea to model calls, tool calls and agent runs, so every tool and vendor can agree on what an "agent span" looks like.

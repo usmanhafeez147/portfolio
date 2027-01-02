@@ -1,5 +1,7 @@
 # Next.js 16 Cache Components and Partial Prefetching in Practice
 
+**In short:** with Cache Components, nothing is cached unless you mark it with `"use cache"`, and everything else runs at request time. Use `updateTag` when the person who made a change must see it now, `revalidateTag` with `"max"` when a moment later is fine, and `refresh` for data that was never cached. New apps have it on by default since Next.js 16.4.
+
 For most of the App Router's life, caching in Next.js was something that happened to you. Fetches were cached unless you opted out, pages became static or dynamic based on rules that were easy to trip, and "why is this page showing old data" was one of the most common questions in any Next.js team.
 
 Next.js 16 changed the model. With Cache Components, caching is opt-in and explicit: nothing is cached unless you say so with `"use cache"`, and everything else runs at request time. With Next.js 16.4, released in October 2026, the Next.js team now recommends Cache Components for every app, has turned it on by default for new projects, and says it will become the default in Next.js 17.

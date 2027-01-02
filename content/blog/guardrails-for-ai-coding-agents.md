@@ -1,5 +1,7 @@
 # Guardrails for AI Coding Agents: Running Several Agents Safely on One Repo
 
+**In short:** treat an agent like a new contractor. Give each one its own workspace and branch, run it in a sandbox, and use separate credentials with the smallest scope. Assume any file it reads may try to instruct it, let CI and not the agent's summary decide whether the work passes, and keep tasks small and logged.
+
 AI coding agents have moved past autocomplete. Today you can hand an agent a ticket, let it read the codebase, run commands, edit files and open a pull request while you work on something else. Many teams now run more than one at a time: one agent fixes a bug, another writes tests, a third upgrades a dependency.
 
 That is a real productivity gain, and it also changes the risk. An agent is a process that runs commands on your machine or in your CI with your credentials. It reads files written by other people, including issue text, READMEs and dependency code, and any of that text can try to steer it. And when several agents touch the same repository at once, they can step on each other in ways no human team would.

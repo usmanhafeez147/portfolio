@@ -1,5 +1,7 @@
 # Building Keyword Research on DataForSEO: Caching Paid API Calls and Enforcing Plan Limits
 
+**In short:** design around the bill. Share one cache across all teams and normalise keywords before they become cache keys. Reserve each search with an atomic update that includes the plan limit, and release it if the call fails. Check the provider's own status codes as well as HTTP, because a 200 response can contain a failed task.
+
 Keyword research looks like a simple feature: type a keyword, see its search volume, difficulty and related ideas. Behind it is a data provider that bills every request. In a multi-tenant SaaS, that means every search a customer runs costs real money, and the feature has to be designed around that cost from the first line.
 
 This article explains how I built keyword research for the outreach platform I am working on, a SaaS with lead lists, campaigns, a shared inbox, ads and a set of SEO tools. It covers the DataForSEO integration, a cache shared across every team, plan limits that cannot be overspent under concurrency, and a few details that keep the feature dependable when the provider is not.

@@ -1,5 +1,7 @@
 # Load Testing to 20,000 Concurrent Users: What Actually Matters
 
+**In short:** turn users into requests per second with Little's Law, using real think time. For public traffic, use a test that sends requests at a fixed arrival rate, so slow responses are not hidden. Check that the load generator is not the bottleneck, and judge the result on p95, p99 and error rate. Shared resources such as the database connection pool usually fail first.
+
 "Can it handle 20,000 concurrent users?" is one of the most common questions in performance work, and one of the least precise. Twenty thousand people reading an article generate a very different load from twenty thousand people hammering a checkout API.
 
 I ran load tests on cba.com.pk that pushed the system to between 15,000 and 25,000 concurrent users, at roughly 4,000 to 7,000 requests per second. This article is what that work taught me about designing a test that produces numbers you can trust, and about where systems actually break at that scale. The examples use k6, but the principles apply to any tool.

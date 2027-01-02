@@ -1,5 +1,7 @@
 # Running LangGraph Agents in Production
 
+**In short:** use a Postgres checkpointer so a run can resume after a crash, and give every external write an idempotency key, because resumed steps can run again. Set a recursion limit, retry only temporary failures, and ask a person before actions that are irreversible, costly or visible to customers. Trace every run, and turn failures into tests.
+
 An agent that works in a notebook is a demo. An agent that survives a crashed worker, a flaky API, a model that loops, and a customer who closes the tab halfway through is a product. LangGraph gives you the primitives for the second kind, but it does not apply them for you.
 
 This article covers what changes when a LangGraph agent leaves the prototype stage: durable state, bounded execution, safe retries, human approval, and the observability that tells you what actually happened. The examples use the Python API. The same concepts exist in LangGraph.js with camelCase names.

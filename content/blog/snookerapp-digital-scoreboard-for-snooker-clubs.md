@@ -1,5 +1,7 @@
 # Building SnookerApp: why snooker clubs need a digital scoreboard and back office
 
+**In short:** many snooker clubs in Pakistan still keep score on a chalkboard and bill tables from a notebook. SnookerApp, now called Snooker Nova, replaces both. Players tap the ball they potted and the server works out the score, while club owners get table timers, members, tournaments and revenue in one place.
+
 ## World-class players, paper-run clubs
 
 Pakistan produces world snooker champions, yet most of the clubs where those champions learn still keep score on a chalkboard and bill tables from a notebook. Muhammad Yousaf won the IBSF World Snooker Championship in 1994, Muhammad Asif has won it three times, and Ahsan Ramzan took the title in 2022 at just 16. Behind those names stand thousands of local clubs in Lahore, Karachi, Faisalabad and every mid-sized town, where the game is played every evening and almost nothing about it is recorded.

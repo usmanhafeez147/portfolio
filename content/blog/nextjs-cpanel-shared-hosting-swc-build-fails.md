@@ -1,5 +1,7 @@
 # Deploying Next.js on cPanel Shared Hosting When the SWC Build Fails
 
+**In short:** the native SWC compiler often cannot load on a shared host's older system libraries, and its WASM replacement then runs out of memory. Build with `--webpack` on Next.js 16, set `experimental.cpus` to 1 and `workerThreads` to false, and cap the Node heap below your account's limit. If you deploy often, build in CI and upload the standalone output.
+
 Not every Next.js app gets a Vercel account or a Kubernetes cluster. Plenty of company sites and client projects live on the cPanel shared hosting the business already pays for. That works, but the first build usually fails with an error that has nothing to do with your code.
 
 This is the playbook I used to ship a Next.js 16 App Router site to Namecheap shared hosting running CloudLinux, Phusion Passenger and Node 22. It covers why the build fails, how to make it succeed inside tight resource limits, and how to deploy without taking the site down.

@@ -1,5 +1,7 @@
 # Writing Snooker Ball Physics from Scratch in JavaScript
 
+**In short:** store each ball's travel velocity, its rolling velocity and its side spin. Friction acts on the difference between the first two, so sliding, stun, screw and top spin come from one rule. Follow cushion impacts in small steps of impulse, use one geometry for drawing and physics, and keep the simulation deterministic so that previews, a computer opponent and replays can all use it.
+
 Snooker Nova (formerly SnookerApp, which I introduced in [Building SnookerApp](/blog/snookerapp-digital-scoreboard-for-snooker-clubs)) scores real frames in snooker clubs. It also has a practice table: a 3D snooker game where players can knock balls around between matches, play the computer, or play a friend online. A general-purpose physics engine was the obvious place to start, and I decided against it early. Snooker depends on details those engines do not model: a ball that slides before it rolls, screw and stun, side spin that bites off a cushion, and pockets with real jaws. So the practice table runs on hand-written JavaScript physics with no dependencies, in one file of under 900 lines, comments included.
 
 This article walks through that physics: the model each ball carries, how a cue strike becomes spin, how friction turns sliding into rolling, how balls hit each other and the cushions, and the engineering choices that keep it fast and deterministic on a phone.

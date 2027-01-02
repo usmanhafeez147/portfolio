@@ -1,5 +1,7 @@
 # Tracking How ChatGPT, Gemini, Claude and Perplexity Talk About Your Brand
 
+**In short:** ask each assistant the questions your customers ask, with web search on, and store every answer. Record whether your brand is named, in what place, which pages are cited and in what tone, and do the same for competitors. Answers change from day to day, so repeat the questions and report rates over time, not a single snapshot.
+
 More and more buyers ask an AI assistant before they ask Google: "what is the best cold email tool for a small agency?" or "which CRM works with LinkedIn?". If an assistant names three competitors and not you, you lost that buyer without ever seeing the search. Rank trackers cannot show this, because there is no results page to rank on.
 
 So in the outreach platform I am building, which covers lead lists, campaign sequences, a shared inbox, ads and SEO tools, I added **Brand Radar**. It asks four AI assistants the questions a team's customers ask, with web search turned on the way people use them, and reads every answer. It records whether the brand is named, in what place, which pages are cited and in what tone, and tracks the same for the brand's competitors. This article explains how it works and the problems each assistant's API threw at me.

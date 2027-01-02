@@ -1,5 +1,7 @@
 # One Snooker Rules Engine for the Server and the App
 
+**In short:** write the rules as a pure function that takes the frame's state and an event and returns the new state. Pass house rules in as data, let the server decide real scores, and use an identical copy of the file in the app, guarded by a test that fails if the two differ. The same design makes offline scoring and undo predictable.
+
 A snooker scoring app is only as good as its rules. If it gets a foul wrong, or lets a player pot a colour when a red is on, nobody at the table will trust it again. In Snooker Nova (the club platform I introduced in [Building SnookerApp](/blog/snookerapp-digital-scoreboard-for-snooker-clubs)) the rules live in one place: a single file of pure functions that scores real club frames on the server and also referees the 3D practice game on the phone.
 
 This article explains how that engine is built, why it is pure, how the same code runs in two very different places without drifting apart, and how scoring keeps working when the club's internet does not.

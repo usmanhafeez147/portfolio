@@ -1,5 +1,7 @@
 # Deploying a Full-Stack App on One Linux Server: Databases, Node Backends, Frontends and Nginx
 
+**In short:** let only Nginx face the internet. It handles HTTPS, serves the frontend files and forwards API calls to a Node.js process on localhost, with the database on localhost too. Use key-only SSH and a firewall, keep the app running with PM2 or systemd, get certificates from Certbot, and copy nightly backups off the server.
+
 Platforms like Vercel, Render and managed Kubernetes are excellent, but a single Linux server is still the cheapest and most transparent way to run a full-stack app. You control every layer, the bill is predictable, and when something breaks you can see exactly where.
 
 This guide deploys a complete JavaScript stack on one Ubuntu server: a database (MongoDB, MySQL or PostgreSQL), a Node.js backend (plain Node, Express or NestJS), a frontend (React, Angular, Vue or Next.js), and Nginx in front of everything with HTTPS. Pick the database and frameworks you use. The shape of the deployment is the same for all of them.

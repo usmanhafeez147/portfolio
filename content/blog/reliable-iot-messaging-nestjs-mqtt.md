@@ -1,5 +1,7 @@
 # Building Reliable IoT Messaging with NestJS, MQTT and MongoDB
 
+**In short:** assume every important message can arrive twice and out of order. Give each one a unique ID and a timestamp from the device, and make processing idempotent. Design MQTT topics from tenant to device to message type, choose the delivery guarantee for each type of message, and watch for devices that go quiet.
+
 Devices in the field do not behave like browsers. They lose power, drop off the network, reconnect with old data, and sometimes send the same message twice. If your backend assumes every message arrives once, in order, on time, it will slowly fill up with wrong data.
 
 I have built backends for connected devices on a few products, including a NestJS and MongoDB platform that talks to devices over MQTT, and Saferide, where we built the APIs and infrastructure for vehicle tracking, including how new devices get provisioned. This post collects the patterns that made those systems reliable. It is less about any one product and more about the decisions that matter whenever you connect real hardware to a backend. If you are tracking phones rather than dedicated devices, see [live GPS tracking with Socket.IO and Redis](/blog/live-gps-tracking-socket-io-redis).

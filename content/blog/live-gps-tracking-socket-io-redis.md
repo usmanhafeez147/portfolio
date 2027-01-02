@@ -1,5 +1,7 @@
 # Live GPS Tracking for a Multi-Tenant Fleet Platform with Socket.IO and Redis
 
+**In short:** send positions every few seconds through one API, filter out bad points, and use Socket.IO rooms so each update reaches only the people allowed to see it. Let the server decide who joins a room. Redis connects several servers and keeps each vehicle's latest position. Plan for offline drivers and stale positions from the first version.
+
 When a parent scans the QR code at a school bus stop, they see the bus moving on a map in real time. Behind that small map is one of the busiest parts of the fleet platform I build for passenger transport operators.
 
 The platform has one Node.js API and six client apps: Next.js admin and customer portals, a native Kotlin driver app, an Expo driver app for iOS and Android, a web driver app, and a public site where parents and passengers follow their bus. Driver apps send GPS positions, and everyone else watches them move.
